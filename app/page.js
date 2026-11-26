@@ -30,10 +30,10 @@ const products = [
     subtitle: "Deployment & Infrastructure Platform",
     description:
       "Simplify deployment, scaling and infrastructure management.",
-    status: "In Development",
-    tone: "violet",
+    status: "R&D",
+    tone: "blue",
     icon: FaCloud,
-    image: "/images/products/cloud.jpg",
+    image: "/images/products/axeiro-cloud.avif",
     href: "/products/cloud",
   },
   {
@@ -44,7 +44,7 @@ const products = [
     status: "Prototype",
     tone: "coral",
     icon: FaShieldHalved,
-    image: "/images/products/safety.jpg",
+    image: "/images/products/asi.avif",
     href: "/products/safety",
   },
   {
@@ -52,10 +52,10 @@ const products = [
     subtitle: "Smart Commerce Platform",
     description:
       "Modern commerce platform for electrical and industrial products.",
-    status: "Building",
+    status: "Concept",
     tone: "amber",
     icon: FaCartShopping,
-    image: "/images/products/electramart.jpg",
+    image: "/images/products/electramart.avif",
     href: "/products/electramart",
   },
   {
@@ -75,9 +75,9 @@ const products = [
     description:
       "Tools, APIs and infrastructure for the next generation of developers.",
     status: "Concept",
-    tone: "violet",
+    tone: "blue",
     icon: FaBox,
-    image: "/images/products/forge.jpg",
+    image: "/images/products/axeiro-forge.avif",
     href: "/products/forge",
   },
 ];
@@ -174,12 +174,12 @@ export default function HomePage() {
           >
             <SectionLabel>Technology infrastructure</SectionLabel>
 
-            <h1 className="mt-6 text-[clamp(2.7rem,5vw,5rem)] font-semibold leading-[0.99] tracking-[-0.065em] text-[#111116]">
+            <h1 className="mt-6 text-[clamp(2.7rem,5vw,5rem)] font-semibold leading-[1.2] tracking-[-0.065em] text-[#111116]">
               We Build
               <br />
               Technology for a
               <br />
-              <span className="text-blue-700">Smarter World.</span>
+              <span className="text-blue-800">Smarter World.</span>
             </h1>
 
             <p className="mt-6 max-w-117.5 text-sm leading-[1.75] text-slate-600 sm:text-base">
@@ -192,7 +192,7 @@ export default function HomePage() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href="/products"
-                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-[#111116] px-5 py-3 text-xs font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-violet-700 sm:text-sm"
+                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-[#111116] px-5 py-3 text-xs font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-blue-700 sm:text-sm"
               >
                 Explore What We&apos;re Building
                 <FaArrowRight
@@ -203,7 +203,7 @@ export default function HomePage() {
 
               <Link
                 href="/contact"
-                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200  px-5 py-3 text-xs font-semibold text-slate-800 transition hover:border-violet-300 hover:text-violet-700 sm:text-sm"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200  px-5 py-3 text-xs font-semibold text-slate-800 transition hover:border-blue-300 hover:text-blue-700 sm:text-sm"
               >
                 Work With Us
               </Link>
@@ -211,7 +211,7 @@ export default function HomePage() {
 
             <a
               href="#products"
-              className="mt-9 inline-flex items-center gap-3 text-xs font-medium text-slate-500 transition hover:text-violet-700"
+              className="mt-9 inline-flex items-center gap-3 text-xs font-medium text-slate-500 transition hover:text-blue-800"
             >                
             <CgMouse size={22} />
               
@@ -221,7 +221,7 @@ export default function HomePage() {
 
           {/* Ecosystem illustration */}
           <Image
-              src="/images/AXEIRO Futuristic Tech Ecosystem.png"
+              src="/images/home/AXEIRO Futuristic Tech Ecosystem.png"
               alt="Axeiro ecosystem connecting cloud, safety, commerce, trading and developer infrastructure"
               width={1100}
               height={1000}
@@ -257,7 +257,7 @@ export default function HomePage() {
 
             <Link
               href="/roadmap"
-              className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-800 transition hover:border-violet-300 hover:text-violet-700"
+              className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
             >
               View Full Roadmap
               <FaArrowRight
@@ -321,7 +321,7 @@ export default function HomePage() {
 
               <Link
                 href="/engineering"
-                className="group mt-6 inline-flex min-h-11 items-center gap-3 rounded-lg bg-white px-5 py-3 text-xs font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-violet-100 sm:text-sm"
+                className="group mt-6 inline-flex min-h-11 items-center gap-3 rounded-lg bg-white px-5 py-3 text-xs font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-blue-100 sm:text-sm"
               >
                 Start a Project
                 <FaArrowRight
@@ -339,18 +339,10 @@ export default function HomePage() {
                 (step, index) => (
                   <div
                     key={step}
-                    className={`flex min-h-23 flex-col items-start justify-between rounded-xl border p-3 backdrop-blur-md transition sm:min-h-27 sm:p-4 ${
-                      index === 2
-                        ? "border-violet-300/60 bg-violet-400/20 shadow-lg shadow-violet-950/30"
-                        : "border-white/15 bg-slate-950/35 hover:border-white/30 hover:bg-white/8"
-                    }`}
+                    className={`flex min-h-23 flex-col items-start justify-between rounded-xl border p-3 backdrop-blur-md transition sm:min-h-27 sm:p-4 border-white/15 hover:border-white/30 bg-white/8`}
                   >
                     <span
-                      className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold ${
-                        index === 2
-                          ? "bg-violet-300 text-slate-950"
-                          : "border border-white/25 text-slate-200"
-                      }`}
+                      className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold border border-white/25 text-slate-200`}
                     >
                       {index + 1}
                     </span>
@@ -364,7 +356,7 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-5 border-t border-white/15 pt-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-7">
+          <div className="mt-12 grid grid-cols-1 gap-5 border-t border-white/15 pt-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-7 backdrop-blur-sm">
             {services.map(({ icon: Icon, title, description }, index) => (
               <motion.div
                 key={title}
@@ -373,9 +365,9 @@ export default function HomePage() {
                 viewport={{ once: true, amount: 0.2 }}
                 variants={reveal}
                 transition={{ delay: index * 0.07 }}
-                className="group border-white/10 sm:px-4 lg:border-r lg:last:border-r-0"
+                className="group border-white/60 sm:px-4 lg:border-r lg:last:border-r-0"
               >
-                <span className="mb-4 flex h-10 w-10 items-center justify-center text-violet-400 transition group-hover:text-violet-200">
+                <span className="mb-4 flex h-10 w-10 items-center justify-center text-blue-800 transition group-hover:text-blue-200">
                   <Icon size={27} aria-hidden="true" />
                 </span>
 
@@ -398,10 +390,10 @@ export default function HomePage() {
           <Reveal className="max-w-xl">
             <SectionLabel>Why Axeiro</SectionLabel>
 
-            <h2 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] text-[#111116] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
               A Practical Approach
               <br />
-              to <span className={"to-blue-700"}>Real-World Problems.</span>
+              to <span className="text-blue-800">Real-World Problems.</span>
             </h2>
 
             <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
@@ -420,9 +412,9 @@ export default function HomePage() {
                 viewport={{ once: true, amount: 0.2 }}
                 variants={reveal}
                 transition={{ delay: index * 0.06 }}
-                className="group rounded-xl border border-slate-200/80 bg-white/80 p-5 transition duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg hover:shadow-violet-950/5 sm:p-6"
+                className="group rounded-xl border border-slate-200/80 bg-white/80 p-5 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/45 sm:p-6"
               >
-                <span className="flex h-9 w-9 items-center justify-center text-violet-600 transition group-hover:text-violet-800">
+                <span className="flex h-9 w-9 items-center justify-center text-blue-700 transition group-hover:text-blue-800">
                   <Icon size={25} aria-hidden="true" />
                 </span>
 
@@ -470,9 +462,9 @@ export default function HomePage() {
               Have a product idea
               <br />
               or a{" "}
-              <span className="bg-linear-to-r from-violet-300 via-fuchsia-300 to-violet-200 bg-clip-text text-transparent">
-                technical challenge?
-              </span>
+             <span className="bg-linear-to-r from-blue-800 via-cyan-300 to-blue-300 bg-clip-text text-transparent">
+  technical challenge?
+</span>
             </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-6 text-slate-200 sm:text-base sm:leading-7">
@@ -483,7 +475,7 @@ export default function HomePage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-violet-600 px-5 py-3 text-xs font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:-translate-y-0.5 hover:bg-violet-500 sm:text-sm"
+                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-blue-800 px-5 py-3 text-xs font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-0.5 hover:bg-blue-700 sm:text-sm"
               >
                 Talk to Our Team
                 <FaArrowRight

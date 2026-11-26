@@ -112,7 +112,7 @@ function ArticleCard({ article, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.4, delay: (index % 3) * 0.06 }}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.025] transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/40 hover:bg-white/[0.04]"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.025] transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-white/[0.04]"
     >
       <Link
         href={`/blog/${article.slug}`}
@@ -130,11 +130,11 @@ function ArticleCard({ article, index }) {
         <div className="absolute inset-0 bg-gradient-to-t from-[#070810]/60 via-transparent to-transparent" />
 
         <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3 py-1.5 text-[10px] font-medium text-white backdrop-blur-md">
-          <Icon size={12} className="text-violet-300" />
+          <Icon size={12} className="text-blue-300" />
           {article.category}
         </span>
 
-        <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-md transition-all group-hover:border-violet-400 group-hover:bg-violet-600">
+        <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-md transition-all group-hover:border-blue-400 group-hover:bg-blue-600">
           <ArrowUpRight size={16} />
         </span>
       </Link>
@@ -151,7 +151,7 @@ function ArticleCard({ article, index }) {
           </span>
         </div>
 
-        <h3 className="mt-3 text-base font-semibold leading-snug tracking-tight text-white transition-colors group-hover:text-violet-300 sm:text-lg">
+        <h3 className="mt-3 text-base font-semibold leading-snug tracking-tight text-white transition-colors group-hover:text-blue-300 sm:text-lg">
           <Link href={`/blog/${article.slug}`}>{article.title}</Link>
         </h3>
 
@@ -161,7 +161,7 @@ function ArticleCard({ article, index }) {
 
         <Link
           href={`/blog/${article.slug}`}
-          className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-semibold text-violet-300 transition-colors hover:text-white"
+          className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-semibold text-blue-300 transition-colors hover:text-white"
         >
           Read Article
           <ArrowRight
@@ -233,7 +233,7 @@ export default function BlogPage() {
               <br />
               Technology.
               <br />
-              <span className="bg-gradient-to-r from-violet-400 via-violet-500 to-fuchsia-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-blue-800 via-blue-700 to-blue-500 bg-clip-text text-transparent">
                 Building What's Next.
               </span>
             </h1>
@@ -247,7 +247,7 @@ export default function BlogPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="#latest-articles"
-                className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-xs font-semibold text-white transition hover:bg-violet-500"
+                className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-800 px-5 py-3 text-xs font-semibold text-white transition hover:bg-blue-600"
               >
                 Explore Articles
                 <ArrowRight
@@ -258,7 +258,7 @@ export default function BlogPage() {
 
               <Link
                 href="/contact"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-xs font-semibold text-white transition hover:border-violet-400 hover:bg-white/5"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-xs font-semibold text-white transition hover:border-blue-600 hover:bg-white/5"
               >
                 Talk to Our Team
                 <ArrowUpRight size={15} />
@@ -275,7 +275,7 @@ export default function BlogPage() {
                   key={label}
                   className="inline-flex items-center gap-2 text-[10px] text-slate-300 sm:text-xs"
                 >
-                  <Icon size={16} className="text-violet-400" />
+                  <Icon size={16} className="text-blue-800" />
                   {label}
                 </span>
               ))}
@@ -304,7 +304,7 @@ export default function BlogPage() {
 
                 <div className="absolute inset-0 bg-gradient-to-t from-[#060810] via-[#060810]/20 to-transparent" />
 
-                <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-black/40 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-violet-200 backdrop-blur-md">
+                <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-black/40 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-blue-200 backdrop-blur-md">
                   <Sparkles size={13} />
                   Featured Article
                 </span>
@@ -312,9 +312,9 @@ export default function BlogPage() {
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
                   <div className="flex flex-wrap items-center gap-3 text-[10px] text-slate-300 sm:text-xs">
                     <span>{featuredArticle.category}</span>
-                    <span className="h-1 w-1 rounded-full bg-violet-400" />
+                    <span className="h-1 w-1 rounded-full bg-blue-400" />
                     <span>{featuredArticle.date}</span>
-                    <span className="h-1 w-1 rounded-full bg-violet-400" />
+                    <span className="h-1 w-1 rounded-full bg-blue-400" />
                     <span>{featuredArticle.readTime}</span>
                   </div>
 
@@ -326,7 +326,7 @@ export default function BlogPage() {
                     {featuredArticle.excerpt}
                   </p>
 
-                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-violet-300">
+                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-blue-300">
                     Read Featured Article
                     <ArrowRight size={15} />
                   </span>
@@ -349,7 +349,7 @@ export default function BlogPage() {
 
               <h2 className="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">
                 Latest{" "}
-                <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-blue-800 to-blue-400 bg-clip-text text-transparent">
                   Articles.
                 </span>
               </h2>
@@ -360,7 +360,7 @@ export default function BlogPage() {
               </p>
             </div>
 
-            <label className="flex min-h-11 w-full items-center gap-3 rounded-lg border border-white/15 bg-white/[0.025] px-4 transition focus-within:border-violet-500 lg:max-w-xs">
+            <label className="flex min-h-11 w-full items-center gap-3 rounded-lg border border-white/15 bg-white/[0.025] px-4 transition focus-within:border-blue-500 lg:max-w-xs">
               <Search size={17} className="shrink-0 text-slate-500" />
               <input
                 type="search"
@@ -383,8 +383,8 @@ export default function BlogPage() {
                 aria-pressed={activeCategory === category}
                 className={`shrink-0 rounded-full border px-4 py-2.5 text-[11px] font-medium transition ${
                   activeCategory === category
-                    ? "border-violet-500 bg-violet-600 text-white"
-                    : "border-white/10 bg-white/[0.025] text-slate-400 hover:border-violet-500/40 hover:text-white"
+                    ? "border-blue-500 bg-blue-600 text-white"
+                    : "border-white/10 bg-white/[0.025] text-slate-400 hover:border-blue-500/40 hover:text-white"
                 }`}
               >
                 {category}
@@ -405,7 +405,7 @@ export default function BlogPage() {
             </div>
           ) : (
             <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.025] px-5 py-14 text-center">
-              <Search size={26} className="mx-auto text-violet-400" />
+              <Search size={26} className="mx-auto text-blue-400" />
               <h3 className="mt-4 text-base font-semibold">
                 No matching articles
               </h3>
@@ -418,7 +418,7 @@ export default function BlogPage() {
                   setSearchQuery("");
                   setActiveCategory("All Articles");
                 }}
-                className="mt-4 text-xs font-semibold text-violet-300 hover:text-white"
+                className="mt-4 text-xs font-semibold text-blue-300 hover:text-white"
               >
                 Clear filters
               </button>
@@ -440,7 +440,7 @@ export default function BlogPage() {
 
             <h2 className="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">
               Ideas Worth{" "}
-              <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-400 to-blue-400 bg-clip-text text-transparent">
                 Exploring.
               </span>
             </h2>
@@ -471,7 +471,7 @@ export default function BlogPage() {
 
               <button
                 type="submit"
-                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-xs font-semibold text-white transition hover:bg-violet-500"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-xs font-semibold text-white transition hover:bg-blue-500"
               >
                 Subscribe
                 <ArrowRight size={15} />
@@ -479,7 +479,7 @@ export default function BlogPage() {
             </form>
 
             {newsletterMessage && (
-              <p role="status" className="mt-3 text-xs leading-5 text-violet-300">
+              <p role="status" className="mt-3 text-xs leading-5 text-blue-300">
                 {newsletterMessage}
               </p>
             )}
@@ -512,7 +512,7 @@ export default function BlogPage() {
 
           <Link
             href="/contact"
-            className="group inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-violet-500/50 bg-violet-600 px-5 py-3 text-xs font-semibold text-white transition hover:bg-violet-500"
+            className="group inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-blue-500/50 bg-blue-600 px-5 py-3 text-xs font-semibold text-white transition hover:bg-blue-500"
           >
             Talk to Axeiro
             <ArrowRight

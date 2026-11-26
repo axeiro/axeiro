@@ -30,7 +30,7 @@ const products = [
     subtitle: "Deployment & Infrastructure",
     description: "Deployment and infrastructure orchestration for modern applications.",
     status: "In Development",
-    tone: "violet",
+    tone: "blue",
     icon: Cloud,
     image: "/images/products/cloud.jpg",
     href: "/products/cloud",
@@ -70,7 +70,7 @@ const products = [
     subtitle: "Developer Tools",
     description: "Tools and infrastructure for the next generation of developers.",
     status: "Concept",
-    tone: "violet",
+    tone: "blue",
     icon: Box,
     image: "/images/products/forge.jpg",
     href: "/products/forge",
@@ -173,7 +173,7 @@ const reveal = {
 };
 
 const purpleGradient =
-  "bg-gradient-to-r from-violet-600 via-violet-600 to-fuchsia-500 bg-clip-text text-transparent";
+  "bg-gradient-to-r from-blue-600 via-blue-600 to-blue-500 bg-clip-text text-transparent";
 
 /* Shared horizontal padding + max width so every section lines up. */
 const container = "mx-auto w-full max-w-360 px-5 sm:px-8 lg:px-12";
@@ -256,7 +256,7 @@ export default function AboutPage() {
               <div className="mt-7 flex gap-3">
                 <Link
                   href="/products"
-                  className="group inline-flex min-h-12 flex-1 items-center justify-center gap-3 rounded-lg bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-700 sm:flex-none"
+                  className="group inline-flex min-h-12 flex-1 items-center justify-center gap-3 rounded-lg bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 sm:flex-none"
                 >
                   Our Products
                   <ArrowRight
@@ -267,7 +267,7 @@ export default function AboutPage() {
 
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-12 flex-1 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-violet-400 hover:text-violet-700 sm:flex-none"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-blue-400 hover:text-blue-700 sm:flex-none"
                 >
                   Work With Us
                 </Link>
@@ -283,7 +283,7 @@ export default function AboutPage() {
                 <br />
                 To Real-World
                 <br />
-                <span className="text-violet-500">Impact.</span>
+                <span className="text-blue-500">Impact.</span>
               </h2>
 
               <div className="my-5 h-1 w-8 rounded-full bg-white" />
@@ -313,7 +313,7 @@ export default function AboutPage() {
             <div className="absolute inset-x-0 bottom-0 px-5 pb-6 text-white sm:px-8">
               <h2 className="text-xl font-medium leading-tight tracking-[-0.03em]">
                 From ideas to real-world{" "}
-                <span className="text-violet-400">impact.</span>
+                <span className="text-blue-400">impact.</span>
               </h2>
               <p className="mt-2 max-w-[34ch] text-[13px] leading-5 text-white/75">
                 Combining software, hardware and infrastructure to create safer,
@@ -358,14 +358,14 @@ export default function AboutPage() {
                   viewport={{ once: true, amount: 0.2 }}
                   variants={reveal}
                   transition={{ delay: index * 0.06 }}
-                  className="flex items-start gap-4 border-b border-slate-200 py-5 sm:block sm:rounded-xl sm:border sm:border-slate-200/80 sm:bg-white/70 sm:p-4 sm:transition sm:duration-300 sm:hover:-translate-y-1 sm:hover:border-violet-200 sm:hover:shadow-lg sm:hover:shadow-violet-950/5 lg:p-5"
+                  className="flex items-start gap-4 border-b border-slate-200 py-5 sm:block sm:rounded-xl sm:border sm:border-slate-200/80 sm:bg-white/70 sm:p-4 sm:transition sm:duration-300 sm:hover:-translate-y-1 sm:hover:border-blue-200 sm:hover:shadow-lg sm:hover:shadow-blue-950/5 lg:p-5"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600 sm:h-10 sm:w-10">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-10 sm:w-10">
                     <Icon size={22} strokeWidth={1.8} />
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-[10px] font-semibold tracking-[0.14em] text-violet-600 sm:mt-4">
+                    <p className="text-[10px] font-semibold tracking-[0.14em] text-blue-600 sm:mt-4">
                       {number}
                     </p>
 
@@ -411,7 +411,7 @@ export default function AboutPage() {
               <h2 className="mt-5 text-[2rem] font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
                 A Smarter World
                 <br />
-                <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-blue-300 to-blue-300 bg-clip-text text-transparent">
                   Through Technology.
                 </span>
               </h2>
@@ -433,7 +433,7 @@ export default function AboutPage() {
                   transition={{ duration: 0.45, delay: index * 0.06 }}
                   className="flex flex-col items-start gap-3 rounded-xl border border-white/10 bg-white/[0.05] p-4 backdrop-blur-sm md:flex-row md:items-center"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-violet-200">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-blue-200">
                     <Icon size={19} strokeWidth={1.6} />
                   </span>
 
@@ -487,12 +487,12 @@ export default function AboutPage() {
                     aria-hidden="true"
                     className={`absolute -left-7 top-1 h-3.5 w-3.5 rounded-full border-2 border-white sm:relative sm:left-auto sm:top-auto sm:mb-5 sm:block sm:h-4 sm:w-4 ${
                       phase.active
-                        ? "bg-violet-600 ring-2 ring-violet-100"
+                        ? "bg-blue-600 ring-2 ring-blue-100"
                         : "bg-white ring-1 ring-slate-300"
                     }`}
                   />
 
-                  <p className="text-xs font-semibold tracking-wide text-violet-700">
+                  <p className="text-xs font-semibold tracking-wide text-blue-700">
                     {phase.year}
                   </p>
 
@@ -506,7 +506,7 @@ export default function AboutPage() {
                         key={item}
                         className="flex gap-2 text-[13px] leading-5 text-slate-600 sm:text-xs"
                       >
-                        <span aria-hidden="true" className="mt-px text-violet-600">
+                        <span aria-hidden="true" className="mt-px text-blue-600">
                           ✓
                         </span>
                         <span>{item}</span>
@@ -539,7 +539,7 @@ export default function AboutPage() {
 
               <Link
                 href="/products"
-                className="group hidden w-fit shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs font-semibold transition hover:border-violet-300 hover:text-violet-700 sm:inline-flex"
+                className="group hidden w-fit shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs font-semibold transition hover:border-blue-300 hover:text-blue-700 sm:inline-flex"
               >
                 View All Products
                 <ArrowRight
@@ -564,7 +564,7 @@ export default function AboutPage() {
 
             <Link
               href="/products"
-              className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-violet-300 hover:text-violet-700 sm:hidden"
+              className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-blue-300 hover:text-blue-700 sm:hidden"
             >
               View All Products
               <ArrowRight size={15} />
@@ -594,12 +594,12 @@ export default function AboutPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.4, delay: index * 0.05 }}
-                  className="rounded-xl border border-slate-200/80 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg hover:shadow-violet-950/5"
+                  className="rounded-xl border border-slate-200/80 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/5"
                 >
                   <Icon
                     size={22}
                     strokeWidth={1.8}
-                    className="text-violet-600"
+                    className="text-blue-600"
                   />
 
                   <h3 className="mt-4 text-sm font-semibold leading-snug">
@@ -636,7 +636,7 @@ export default function AboutPage() {
               <h2 className="mt-4 text-[2rem] font-semibold leading-[1.1] tracking-[-0.055em] sm:text-4xl">
                 Have a product idea or
                 <br className="hidden sm:block" />{" "}
-                <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-blue-300 to-blue-300 bg-clip-text text-transparent">
                   a technical challenge?
                 </span>
               </h2>
@@ -650,7 +650,7 @@ export default function AboutPage() {
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <Link
                 href="/contact"
-                className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-500 sm:w-auto"
+                className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 sm:w-auto"
               >
                 Talk to Our Team
                 <ArrowRight
@@ -661,7 +661,7 @@ export default function AboutPage() {
 
               <Link
                 href="/engineering"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:border-violet-300 hover:bg-white/5 sm:w-auto"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:border-blue-300 hover:bg-white/5 sm:w-auto"
               >
                 View Our Approach
                 <ArrowUpRight size={15} />

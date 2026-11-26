@@ -31,11 +31,13 @@ import {
   Check,
   Lightbulb
 } from "lucide-react";
-import { FaNode , FaPython , FaJava , FaReact} from "react-icons/fa";
+import { FaNode , FaPython , FaJava , FaReact, FaDocker} from "react-icons/fa";
 import SectionLabel from "../components/SectionLabel";
 import { RiNextjsLine , RiTailwindCssFill } from "react-icons/ri";
-import { SiMongodb } from "react-icons/si";
-import { DiMysql } from "react-icons/di";
+import { SiApachekafka, SiMongodb, SiRabbitmq, SiSocketdotio } from "react-icons/si";
+import { DiGoogleCloudPlatform, DiMysql } from "react-icons/di";
+import { FaAws } from "react-icons/fa";
+import { DiRedis } from "react-icons/di";
 const services = [
   {
     icon: Boxes,
@@ -190,13 +192,13 @@ const technologyIcons = {
   tailwind: RiTailwindCssFill,
   mongo: SiMongodb,
   mysql: DiMysql,
-  redis: Layers3,
-  aws: Cloud,
-  gcp: Cloud,
-  docker: Boxes,
-  kafka: Network,
-  rabbit: Workflow,
-  socket: Activity,
+  redis: DiRedis,
+  aws: FaAws,
+  gcp: DiGoogleCloudPlatform,
+  docker: FaDocker,
+  kafka: SiApachekafka,
+  rabbit: SiRabbitmq,
+  socket: SiSocketdotio,
 };
 
 const principles = [
@@ -262,9 +264,9 @@ function ServiceCard({ service, index }) {
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.4, delay: index * 0.04 }}
       whileHover={{ y: -3 }}
-      className="group relative flex min-h-[190px] flex-col rounded-xl border border-slate-200/80 bg-white p-4 transition-colors duration-300 hover:border-violet-200 hover:shadow-lg hover:shadow-violet-950/[0.04] sm:min-h-[205px] sm:p-5"
+      className="group relative flex min-h-47.5 flex-col rounded-xl border border-slate-200/80 bg-white p-4 transition-colors duration-300 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/4 sm:min-h-51.25 sm:p-5"
     >
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600 transition-colors group-hover:bg-violet-600 group-hover:text-white">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-800 transition-colors group-hover:bg-blue-800 group-hover:text-white">
         <Icon size={23} strokeWidth={1.7} />
       </span>
 
@@ -276,7 +278,7 @@ function ServiceCard({ service, index }) {
         {service.description}
       </p>
 
-      <span className="absolute bottom-3 right-3 flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition-all group-hover:border-violet-600 group-hover:bg-violet-600 group-hover:text-white">
+      <span className="absolute bottom-3 right-3 flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition-all group-hover:border-blue-600 group-hover:bg-blue-800 group-hover:text-white">
         <ArrowUpRight size={14} />
       </span>
     </motion.article>
@@ -302,7 +304,6 @@ function TechnologyCard({ group }) {
             >
               <Icon
                 size={23}
-                strokeWidth={1.8}
                 className={technologyColors[technology.icon]}
               />
 
@@ -335,10 +336,10 @@ export default function EngineeringPage() {
               <h1 className="mt-5 text-[clamp(2.45rem,5vw,4.7rem)] font-semibold leading-[1.02] tracking-[-0.065em]">
                 From Ideas to
                 <br />
-                Real-<span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">World Systems.</span>
+                Real-<span className="bg-linear-to-r from-blue-800 to-blue-500 bg-clip-text text-transparent">World Systems.</span>
               </h1>
 
-              <p className="mt-5 max-w-[490px] text-sm leading-6 text-slate-300 sm:text-base sm:leading-7">
+              <p className="mt-5 max-w-122.5 text-sm leading-6 text-slate-300 sm:text-base sm:leading-7">
                 We partner with startups, businesses and organisations to
                 design, build and scale software products, cloud
                 infrastructure and AI-powered systems.
@@ -347,7 +348,7 @@ export default function EngineeringPage() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="/contact"
-                  className="group inline-flex min-h-11 items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-xs font-semibold text-white transition hover:bg-violet-500 sm:text-sm"
+                  className="group inline-flex min-h-11 items-center gap-2 rounded-lg bg-blue-800 px-5 py-3 text-xs font-semibold text-white transition hover:bg-blue-700 sm:text-sm"
                 >
                   Start a Project
                   <ArrowRight
@@ -358,7 +359,7 @@ export default function EngineeringPage() {
 
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-xs font-semibold text-white transition hover:border-violet-400 hover:bg-white/5 sm:text-sm"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-xs font-semibold text-white transition hover:border-blue-400 hover:bg-white/5 sm:text-sm"
                 >
                   Talk to Our Team
                 </Link>
@@ -370,9 +371,9 @@ export default function EngineeringPage() {
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.65 }}
-              className="relative mx-auto w-full max-w-[760px] lg:max-w-none"
+              className="relative mx-auto w-full max-w-190 lg:max-w-none"
             >
-              <div className="relative aspect-[5/3] overflow-hidden rounded-2xl border border-white/10 bg-[#11101c] sm:aspect-[16/9]">
+              <div className="relative aspect-5/3 overflow-hidden rounded-2xl border border-white/10 bg-[#11101c] sm:aspect-video">
                 <Image
                   src="/images/engineering/engineering-hero.jpg"
                   alt="Software engineer working across development screens"
@@ -382,9 +383,9 @@ export default function EngineeringPage() {
                   className="object-cover object-center opacity-75"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-r from-[#090811]/65 via-[#090811]/15 to-[#090811]/45" />
+                <div className="absolute inset-0 bg-linear-to-r from-[#090811]/65 via-[#090811]/15 to-[#090811]/45" />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090811]/75 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-[#090811]/75 via-transparent to-transparent" />
 
                 {/* Workflow cards */}
                 <div className="absolute inset-x-3 top-4 grid grid-cols-4 gap-1.5 sm:inset-x-5 sm:top-5 sm:gap-2">
@@ -396,15 +397,11 @@ export default function EngineeringPage() {
                   ].map(({ icon: Icon, title }, index) => (
                     <div
                       key={title}
-                      className={`relative flex min-h-[65px] flex-col items-center justify-center gap-1.5 rounded-lg border p-2 backdrop-blur-md sm:min-h-[80px] sm:gap-2 ${
-                        index === 0
-                          ? "border-violet-400/50 bg-violet-500/20"
-                          : "border-white/15 bg-[#12111f]/80"
-                      }`}
+                      className={`relative flex min-h-16.25 flex-col items-center justify-center gap-1.5 rounded-lg border p-2 backdrop-blur-md sm:min-h-20 sm:gap-2 border-blue-800/50 bg-blue-800/20 `}
                     >
                       <Icon
                         size={19}
-                        className="text-violet-300 sm:h-5 sm:w-5"
+                        className="text-blue-300 sm:h-5 sm:w-5"
                       />
 
                       <span className="text-[9px] font-medium text-white sm:text-[11px]">
@@ -414,8 +411,8 @@ export default function EngineeringPage() {
                   ))}
                 </div>
 
-                <div className="absolute bottom-4 left-4 max-w-[270px] sm:bottom-5 sm:left-5">
-                  <p className="text-[9px] font-medium tracking-[0.18em] text-violet-300 sm:text-[10px]">
+                <div className="absolute bottom-4 left-4 max-w-67.5 sm:bottom-5 sm:left-5">
+                  <p className="text-[9px] font-medium tracking-[0.18em] text-blue-300 sm:text-[10px]">
                     IDEATE · ENGINEER · DELIVER
                   </p>
 
@@ -428,7 +425,7 @@ export default function EngineeringPage() {
           </div>
 
           {/* Value strip */}
-          <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-white/10 pt-5 sm:grid-cols-4 sm:gap-5 lg:mt-8">
+          <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-white/40 pt-5 sm:grid-cols-4 sm:gap-5 lg:mt-8">
             {[
               {
                 icon: Cuboid,
@@ -455,7 +452,7 @@ export default function EngineeringPage() {
                 <Icon
                   size={22}
                   strokeWidth={1.7}
-                  className="shrink-0 text-violet-400"
+                  className="shrink-0 text-blue-400"
                 />
 
                 <div>
@@ -492,7 +489,7 @@ export default function EngineeringPage() {
 
             <Link
               href="/contact"
-              className="group inline-flex min-h-10 w-fit shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold transition hover:border-violet-300 hover:text-violet-700"
+              className="group inline-flex min-h-10 w-fit shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold transition hover:border-blue-300 hover:text-blue-800"
             >
               Discuss Your Requirements
               <ArrowRight
@@ -539,7 +536,7 @@ export default function EngineeringPage() {
 
             <Link
               href="/contact"
-              className="group inline-flex min-h-10 w-fit shrink-0 items-center gap-2 rounded-lg border border-white/20 px-4 py-2.5 text-xs font-semibold transition hover:border-violet-400 hover:bg-white/5"
+              className="group inline-flex min-h-10 w-fit shrink-0 items-center gap-2 rounded-lg border border-white/20 px-4 py-2.5 text-xs font-semibold transition hover:border-blue-400 hover:bg-white/5"
             >
               Let's Discuss a Project
               <ArrowRight
@@ -566,10 +563,10 @@ export default function EngineeringPage() {
                     <Icon
                       size={26}
                       strokeWidth={1.6}
-                      className="text-violet-500"
+                      className="text-blue-500"
                     />
 
-                    <span className="mt-2 text-[10px] font-semibold tracking-widest text-violet-400">
+                    <span className="mt-2 text-[10px] font-semibold tracking-widest text-blue-400">
                       {step.number}
                     </span>
                   </div>
@@ -639,7 +636,7 @@ export default function EngineeringPage() {
             <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl">
               A Partner for
               <br />
-              Your Long-<span className="bg-gradient-to-r from-violet-600 to-fuchsia-500 bg-clip-text text-transparent">Term Vision.</span>
+              Your Long-<span className="bg-linear-to-r from-blue-800 to-blue-600 bg-clip-text text-transparent">Term Vision.</span>
             </h2>
 
             <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base">
@@ -659,7 +656,7 @@ export default function EngineeringPage() {
                 transition={{ duration: 0.4, delay: index * 0.06 }}
                 className="flex gap-3 rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-800">
                   <Icon size={21} strokeWidth={1.7} />
                 </span>
 
@@ -692,7 +689,7 @@ export default function EngineeringPage() {
             <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl">
               Have a product idea or
               <br />
-              a <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">technical challenge?</span>
+              a <span className="bg-linear-to-r from-blue-800 to-blue-400 bg-clip-text text-transparent">technical challenge?</span>
             </h2>
 
             <p className="mt-3 max-w-lg text-sm leading-6 text-slate-300 sm:text-base">
@@ -703,7 +700,7 @@ export default function EngineeringPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="group inline-flex min-h-11 items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-xs font-semibold text-white transition hover:bg-violet-500 sm:text-sm"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-lg bg-blue-800 px-5 py-3 text-xs font-semibold text-white transition hover:bg-blue-600 sm:text-sm"
               >
                 Start a Project
                 <ArrowRight
@@ -714,7 +711,7 @@ export default function EngineeringPage() {
 
               <Link
                 href="/about"
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-xs font-semibold text-white transition hover:border-violet-400 hover:bg-white/5 sm:text-sm"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-xs font-semibold text-white transition hover:border-blue-400 hover:bg-white/5 sm:text-sm"
               >
                 About Axeiro
                 <ArrowUpRight size={14} />
@@ -722,7 +719,7 @@ export default function EngineeringPage() {
             </div>
           </Reveal>
 
-          <div className="relative min-h-[190px] overflow-hidden rounded-2xl border border-white/10 bg-[#11101d] md:min-h-[250px]">
+          <div className="relative min-h-47.5 overflow-hidden rounded-2xl border border-white/10 bg-[#11101d] md:min-h-62.5">
             <Image
               src="/images/engineering/work-with-us-bg.jpg"
               alt="Mountain landscape representing the journey from ideas to real-world impact"
@@ -731,10 +728,10 @@ export default function EngineeringPage() {
               className="object-cover object-center opacity-80"
             />
 
-            <div className="absolute inset-0 bg-gradient-to-r from-[#080711]/70 via-[#080711]/20 to-[#080711]/40" />
+            <div className="absolute inset-0 bg-linear-to-r from-[#080711]/70 via-[#080711]/20 to-[#080711]/40" />
 
             <div className="absolute bottom-5 left-5">
-              <p className="text-xs tracking-[0.18em] text-violet-300">
+              <p className="text-xs tracking-[0.18em] text-blue-300">
                 AXEIRO ENGINEERING
               </p>
 
@@ -743,7 +740,7 @@ export default function EngineeringPage() {
                 <br />
                 to Real-World
                 <br />
-                <span className="text-violet-400">Impact.</span>
+                <span className="text-blue-400">Impact.</span>
               </p>
             </div>
           </div>

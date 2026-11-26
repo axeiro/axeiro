@@ -31,7 +31,7 @@ const products = [
     description:
       "A cloud orchestration platform designed to simplify application deployment, container workflows, and infrastructure management.",
     status: "In Development",
-    tone: "violet",
+    tone: "blue",
     icon: Cloud,
     image: "/images/products/cloud.jpg",
     href: "/products/cloud",
@@ -103,7 +103,7 @@ const products = [
     description:
       "A developer tools initiative exploring ways to make building, testing, and shipping software and hardware systems more accessible.",
     status: "Concept",
-    tone: "violet",
+    tone: "blue",
     icon: Box,
     image: "/images/products/forge.jpg",
     href: "/products/forge",
@@ -139,10 +139,10 @@ const ecosystem = [
 ];
 
 const statusStyles = {
-  violet: {
-    badge: "border-violet-200 bg-violet-50 text-violet-700",
-    icon: "bg-violet-50 text-violet-600",
-    glow: "from-violet-500/10",
+  blue: {
+    badge: "border-blue-200 bg-blue-50 text-blue-700",
+    icon: "bg-blue-50 text-blue-600",
+    glow: "from-blue-500/10",
   },
   emerald: {
     badge: "border-emerald-200 bg-emerald-50 text-emerald-700",
@@ -174,7 +174,7 @@ const reveal = {
 };
 
 const gradientText =
-  "bg-gradient-to-r from-violet-600 via-violet-600 to-fuchsia-500 bg-clip-text text-transparent";
+  "bg-gradient-to-r from-blue-800 via-blue-600 to-blue-500 bg-clip-text text-transparent";
 
 function Reveal({ children, className = "" }) {
   return (
@@ -192,7 +192,7 @@ function Reveal({ children, className = "" }) {
 
 function ProductCard({ product, index }) {
   const Icon = product.icon;
-  const style = statusStyles[product.tone] ?? statusStyles.violet;
+  const style = statusStyles[product.tone] ?? statusStyles.blue;
 
   return (
     <motion.article
@@ -204,12 +204,12 @@ function ProductCard({ product, index }) {
         delay: index * 0.06,
       }}
       whileHover={{ y: -5 }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-colors duration-300 hover:border-violet-200 hover:shadow-xl hover:shadow-violet-950/[0.06]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-colors duration-300 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/[0.06]"
     >
-      <div className="relative flex min-h-[180px] items-center justify-center overflow-hidden bg-[#f5f3fa] p-5 sm:min-h-[200px]">
+      <div className="relative flex min-h-45 items-center justify-center overflow-hidden bg-[#f5f3fa] p-5 sm:min-h-[200px]">
         <div
           aria-hidden="true"
-          className={`absolute inset-0 bg-gradient-to-br ${style.glow} via-transparent to-transparent opacity-80`}
+          className={`absolute inset-0 bg-linear-to-br ${style.glow} via-transparent to-transparent opacity-80`}
         />
 
         <span className="absolute left-4 top-4 text-[10px] font-semibold tracking-[0.16em] text-slate-400">
@@ -233,7 +233,7 @@ function ProductCard({ product, index }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <p className="text-[9px] font-semibold tracking-[0.15em] text-violet-600 sm:text-[10px]">
+        <p className="text-[9px] font-semibold tracking-[0.15em] text-blue-600 sm:text-[10px]">
           {product.category}
         </p>
 
@@ -255,7 +255,7 @@ function ProductCard({ product, index }) {
               key={capability}
               className="flex items-start gap-2 text-xs leading-5 text-slate-600"
             >
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500" />
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
               {capability}
             </li>
           ))}
@@ -271,7 +271,7 @@ function ProductCard({ product, index }) {
           <Link
             href={product.href}
             aria-label={`Explore ${product.name}`}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition duration-300 hover:border-violet-600 hover:bg-violet-600 hover:text-white"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition duration-300 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
           >
             <ArrowUpRight size={17} />
           </Link>
@@ -293,12 +293,12 @@ export default function ProductsPage() {
 
         <div
           aria-hidden="true"
-          className="absolute -right-32 top-8 h-80 w-80 rounded-full border border-violet-200/40 sm:h-[440px] sm:w-[440px]"
+          className="absolute -right-32 top-8 h-80 w-80 rounded-full border border-blue-200/40 sm:h-[440px] sm:w-[440px]"
         />
 
         <div
           aria-hidden="true"
-          className="absolute -right-20 top-20 h-64 w-64 rounded-full border border-violet-200/30 sm:h-[340px] sm:w-[340px]"
+          className="absolute -right-20 top-20 h-64 w-64 rounded-full border border-blue-200/30 sm:h-[340px] sm:w-[340px]"
         />
 
         <div className="relative mx-auto grid w-full max-w-360 gap-8 px-5 pb-14 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_0.7fr] lg:items-center lg:gap-12 lg:px-12 lg:py-24">
@@ -326,7 +326,7 @@ export default function ProductsPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="#our-products"
-                className="group inline-flex min-h-11 items-center gap-3 rounded-lg bg-[#111116] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-700"
+                className="group inline-flex min-h-11 items-center gap-3 rounded-lg bg-[#111116] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-700"
               >
                 Explore Our Products
                 <ArrowRight
@@ -337,7 +337,7 @@ export default function ProductsPage() {
 
               <Link
                 href="/contact"
-                className="inline-flex min-h-11 items-center rounded-lg border border-slate-200 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-violet-300 hover:text-violet-700"
+                className="inline-flex min-h-11 items-center rounded-lg border border-slate-200 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
               >
                 Partner With Us
               </Link>
@@ -345,7 +345,7 @@ export default function ProductsPage() {
 
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-slate-200/80 pt-5 text-xs text-slate-500">
               <span className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-violet-500" />
+                <span className="h-2 w-2 rounded-full bg-blue-500" />
                 Cloud & Platform
               </span>
               <span className="flex items-center gap-2">
@@ -368,10 +368,10 @@ export default function ProductsPage() {
           >
             <div
               aria-hidden="true"
-              className="absolute inset-[10%] rounded-full bg-violet-400/20 blur-3xl"
+              className="absolute inset-[10%] rounded-full bg-blue-400/20 blur-3xl"
             />
 
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/60 p-3 shadow-2xl shadow-violet-950/[0.07] backdrop-blur-sm sm:p-5">
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/60 p-3 shadow-2xl shadow-blue-950/[0.07] backdrop-blur-sm sm:p-5">
               <Image
                 src="/images/axeiro-ecosystem.png"
                 alt="Axeiro's connected product ecosystem"
@@ -384,7 +384,7 @@ export default function ProductsPage() {
 
               <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl border border-white/80 bg-white/90 p-3 shadow-lg backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-4">
                 <div>
-                  <p className="text-[10px] font-semibold tracking-[0.13em] text-violet-600">
+                  <p className="text-[10px] font-semibold tracking-[0.13em] text-blue-600">
                     THE AXEIRO ECOSYSTEM
                   </p>
                   <p className="mt-1 text-xs font-medium text-slate-800 sm:text-sm">
@@ -394,7 +394,7 @@ export default function ProductsPage() {
 
                 <Sparkles
                   size={20}
-                  className="shrink-0 text-violet-600"
+                  className="shrink-0 text-blue-600"
                 />
               </div>
             </div>
@@ -444,7 +444,7 @@ export default function ProductsPage() {
             <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-[-0.055em] sm:text-4xl lg:text-5xl">
               One Ecosystem.
               <br />
-              <span className="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-violet-200 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-blue-800 via-blue-500 to-blue-200 bg-clip-text text-transparent">
                 Multiple Possibilities.
               </span>
             </h2>
@@ -465,9 +465,9 @@ export default function ProductsPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: index * 0.07 }}
-                className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition-colors duration-300 hover:border-violet-400/40 hover:bg-white/[0.06] sm:p-6"
+                className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition-colors duration-300 hover:border-blue-400/40 hover:bg-white/[0.06] sm:p-6"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-300">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10 text-blue-300">
                   <Icon size={22} strokeWidth={1.6} />
                 </span>
 
@@ -506,7 +506,7 @@ export default function ProductsPage() {
                 title: "Building foundations",
                 description:
                   "Developing core workflows, architecture, and product foundations.",
-                tone: "violet",
+                tone: "blue",
               },
               {
                 label: "PROTOTYPE & BUILDING",
@@ -533,8 +533,8 @@ export default function ProductsPage() {
               >
                 <span
                   className={`inline-flex rounded-full px-3 py-1.5 text-[9px] font-semibold tracking-[0.08em] ${
-                    stage.tone === "violet"
-                      ? "bg-violet-50 text-violet-700"
+                    stage.tone === "blue"
+                      ? "bg-blue-50 text-blue-700"
                       : stage.tone === "emerald"
                         ? "bg-emerald-50 text-emerald-700"
                         : "bg-amber-50 text-amber-700"
@@ -575,7 +575,7 @@ export default function ProductsPage() {
             <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-[-0.055em] sm:text-4xl lg:text-5xl">
               Have a product idea?
               <br />
-              <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-blue-800 to-blue-500 bg-clip-text text-transparent">
                 Let's build something meaningful.
               </span>
             </h2>
@@ -588,7 +588,7 @@ export default function ProductsPage() {
 
           <Link
             href="/contact"
-            className="group inline-flex min-h-12 w-fit shrink-0 items-center justify-center gap-3 rounded-lg bg-violet-600 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-500"
+            className="group inline-flex min-h-12 w-fit shrink-0 items-center justify-center gap-3 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-500"
           >
             Talk to Our Team
             <ArrowRight

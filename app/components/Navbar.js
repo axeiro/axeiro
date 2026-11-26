@@ -85,13 +85,13 @@ export default function Navbar() {
         {/* Desktop navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-7 lg:flex xl:gap-9"
+          className="hidden items-center gap-7 lg:flex xl:gap-9 bg-black px-5 py-1 rounded-full"
         >
           {navItems.map((item) => (
             <Link
               href={item.href}
               key={item.label}
-              className="relative py-2 text-[13px] font-medium text-[#656565] transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-[#6336f5] after:transition-all after:duration-300 hover:text-[#171717] hover:after:w-full"
+              className="relative py-2 text-[13px] font-medium text-white/90 transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-[#6336f5] after:transition-all after:duration-300 hover:text-white hover:after:w-full"
             >
               {item.label}
             </Link>
@@ -103,7 +103,7 @@ export default function Navbar() {
           <button
             type="button"
             aria-label="Search"
-            className="hidden h-10 w-10 items-center justify-center rounded-full text-[#555] transition-colors hover:bg-black/[0.04] hover:text-[#6336f5] sm:flex"
+            className="hidden h-10 w-10 items-center justify-center rounded-full text-[#555] transition-colors hover:bg-black/4 hover:text-[#6336f5] sm:flex"
           >
             <Search size={17} strokeWidth={1.7} />
           </button>

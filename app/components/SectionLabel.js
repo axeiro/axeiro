@@ -8,8 +8,7 @@ export default function SectionLabel({ children, dark = false }) {
     >
       <span
         aria-hidden="true"
-        className={`h-[24.48px] w-4 shrink-0 rounded-l-xl ${
-          dark ? "bg-[#a78bfa]" : "bg-purple-200"
+        className={`h-[24.48px] w-4 shrink-0 rounded-l-xl bg-blue-800
         }`}
       />
       {children}
