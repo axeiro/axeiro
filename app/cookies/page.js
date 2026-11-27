@@ -104,7 +104,7 @@ const preferenceDetails = {
 };
 
 const gradientText =
-  "bg-gradient-to-r from-violet-600 via-violet-600 to-fuchsia-500 bg-clip-text text-transparent";
+  "bg-gradient-to-r from-blue-800 via-blue-600 to-blue-500 bg-clip-text text-transparent";
 
 function CookieSwitch({ checked, onChange, disabled = false, label }) {
   return (
@@ -115,8 +115,8 @@ function CookieSwitch({ checked, onChange, disabled = false, label }) {
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-violet-600 disabled:cursor-not-allowed ${
-        checked ? "bg-violet-600" : "bg-slate-300"
+      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-600 disabled:cursor-not-allowed ${
+        checked ? "bg-blue-600" : "bg-slate-300"
       }`}
     >
       <span
@@ -135,7 +135,7 @@ function PolicySection({ id, number, title, children }) {
       className="scroll-mt-28 border-b border-slate-200/80 py-4 first:pt-0 last:border-b-0"
     >
       <div className="grid grid-cols-[28px_minmax(0,1fr)] gap-3 sm:grid-cols-[30px_minmax(0,1fr)] sm:gap-4">
-        <span className="pt-0.5 text-sm font-semibold text-violet-600">
+        <span className="pt-0.5 text-sm font-semibold text-blue-600">
           {String(number).padStart(2, "0")}
         </span>
 
@@ -264,7 +264,7 @@ export default function CookiesPage() {
             className="relative mx-auto aspect-[5/3] w-full max-w-[760px] overflow-hidden rounded-2xl lg:max-w-none"
           >
             <Image
-              src="/images/cookies/cookie-hero.png"
+              src="/images/cookies/cookie-hero.avif"
               alt="A cookie with a glowing security shield surrounded by cookie preference and analytics interface elements"
               fill
               priority
@@ -298,14 +298,14 @@ export default function CookiesPage() {
                     onClick={() => navigateToSection(section.id)}
                     className={`flex min-h-11 min-w-0 items-center gap-2 border-b border-slate-100 px-3 py-3 text-left text-[11px] transition-colors sm:text-xs lg:w-full lg:px-4 ${
                       activeSection === section.id
-                        ? "bg-violet-50 text-violet-700"
-                        : "text-slate-700 hover:bg-slate-50 hover:text-violet-700"
+                        ? "bg-blue-50 text-blue-700"
+                        : "text-slate-700 hover:bg-slate-50 hover:text-blue-700"
                     }`}
                   >
                     <span
                       className={`w-5 shrink-0 text-[10px] ${
                         activeSection === section.id
-                          ? "font-semibold text-violet-600"
+                          ? "font-semibold text-blue-600"
                           : "text-slate-400"
                       }`}
                     >
@@ -372,7 +372,7 @@ export default function CookiesPage() {
             <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200/80 bg-white">
               <table className="w-full min-w-[650px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="bg-violet-50/70 text-slate-800">
+                  <tr className="bg-blue-50/70 text-slate-800">
                     <th className="border-b border-r border-slate-200/80 px-3 py-3 font-semibold">
                       Type of Cookie
                     </th>
@@ -395,11 +395,11 @@ export default function CookiesPage() {
                     return (
                       <tr
                         key={cookie.id}
-                        className="align-middle transition-colors hover:bg-violet-50/30"
+                        className="align-middle transition-colors hover:bg-blue-50/30"
                       >
                         <td className="border-b border-r border-slate-200/70 px-3 py-3">
                           <div className="flex items-center gap-2.5">
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                               <Icon size={16} />
                             </span>
 
@@ -458,10 +458,10 @@ export default function CookiesPage() {
       {/* COOKIE PREFERENCES */}
       <section id="your-choices" className="scroll-mt-24 pb-10 sm:pb-12">
         <div className="mx-auto w-full max-w-360 px-5 sm:px-8 lg:px-12">
-          <div className="rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50/80 via-white to-white p-4 sm:p-6 lg:p-7">
+          <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/80 via-white to-white p-4 sm:p-6 lg:p-7">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
                   <Settings2 size={21} />
                 </span>
 
@@ -481,7 +481,7 @@ export default function CookiesPage() {
                 <button
                   type="button"
                   onClick={acceptAll}
-                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-500"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-500"
                 >
                   Accept All
                   <Check size={14} />
@@ -490,7 +490,7 @@ export default function CookiesPage() {
                 <button
                   type="button"
                   onClick={rejectOptional}
-                  className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-violet-300 hover:text-violet-700"
+                  className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:text-blue-700"
                 >
                   Reject Non-Essential
                 </button>
@@ -528,7 +528,7 @@ export default function CookiesPage() {
                         required
                           ? "text-slate-500"
                           : preferences[id]
-                            ? "text-violet-700"
+                            ? "text-blue-700"
                             : "text-slate-400"
                       }`}
                     >
@@ -543,7 +543,7 @@ export default function CookiesPage() {
               })}
             </div>
 
-            <div className="mt-5 flex flex-col gap-3 border-t border-violet-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-5 flex flex-col gap-3 border-t border-blue-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs leading-5 text-slate-500">
                 Essential cookies remain enabled so core site functions can
                 work.
@@ -552,7 +552,7 @@ export default function CookiesPage() {
               <button
                 type="button"
                 onClick={savePreferences}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#111116] px-5 py-3 text-xs font-semibold text-white transition hover:bg-violet-700"
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#111116] px-5 py-3 text-xs font-semibold text-white transition hover:bg-blue-700"
               >
                 Save Preferences
                 <ArrowRight size={14} />
@@ -585,7 +585,7 @@ export default function CookiesPage() {
             id="browser-settings"
             className="scroll-mt-28 border-b border-slate-200 pb-5 sm:border-b-0 sm:border-r sm:pr-5"
           >
-            <span className="text-sm font-semibold text-violet-600">07</span>
+            <span className="text-sm font-semibold text-blue-600">07</span>
 
             <h2 className="mt-2 text-sm font-semibold">Browser Settings</h2>
 
@@ -600,7 +600,7 @@ export default function CookiesPage() {
             id="policy-updates"
             className="scroll-mt-28 border-b border-slate-200 pb-5 sm:border-b-0 sm:border-r sm:pr-5"
           >
-            <span className="text-sm font-semibold text-violet-600">08</span>
+            <span className="text-sm font-semibold text-blue-600">08</span>
 
             <h2 className="mt-2 text-sm font-semibold">
               Updates to This Policy
@@ -614,7 +614,7 @@ export default function CookiesPage() {
           </article>
 
           <article id="contact-us" className="scroll-mt-28">
-            <span className="text-sm font-semibold text-violet-600">09</span>
+            <span className="text-sm font-semibold text-blue-600">09</span>
 
             <h2 className="mt-2 text-sm font-semibold">Contact Us</h2>
 
@@ -625,7 +625,7 @@ export default function CookiesPage() {
 
             <Link
               href="/contact"
-              className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-violet-700 hover:text-violet-900"
+              className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-900"
             >
               Contact Axeiro
               <ArrowUpRight size={13} />

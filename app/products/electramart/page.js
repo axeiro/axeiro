@@ -111,7 +111,7 @@ const reveal = {
 };
 
 const purpleGradient =
-  "bg-gradient-to-r from-violet-600 via-violet-600 to-fuchsia-500 bg-clip-text text-transparent";
+  "bg-gradient-to-r from-blue-800 via-blue-600 to-blue-500 bg-clip-text text-transparent";
 
 function Reveal({ children, className = "" }) {
   return (
@@ -137,7 +137,7 @@ function CategoryCard({ category, index }) {
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, delay: index * 0.07 }}
       whileHover={{ y: -4 }}
-      className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-colors duration-300 hover:border-violet-200 hover:shadow-xl hover:shadow-violet-950/[0.05]"
+      className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-colors duration-300 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/[0.05]"
     >
       <div className="relative h-52 overflow-hidden bg-slate-100 sm:h-56">
         <Image
@@ -156,7 +156,7 @@ function CategoryCard({ category, index }) {
       </div>
 
       <div className="p-5 sm:p-6">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
           <Icon size={22} strokeWidth={1.7} />
         </span>
 
@@ -174,7 +174,7 @@ function CategoryCard({ category, index }) {
           </span>
           <ArrowUpRight
             size={17}
-            className="text-violet-600 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="text-blue-600 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
           />
         </div>
       </div>
@@ -194,12 +194,12 @@ export default function ElectraMartPage() {
 
         <div
           aria-hidden="true"
-          className="absolute -right-24 top-10 hidden h-[460px] w-[460px] rounded-full border border-violet-200/40 lg:block"
+          className="absolute -right-24 top-10 hidden h-[460px] w-[460px] rounded-full border border-blue-200/40 lg:block"
         />
 
         <div
           aria-hidden="true"
-          className="absolute -right-10 top-24 hidden h-[340px] w-[340px] rounded-full border border-violet-200/30 lg:block"
+          className="absolute -right-10 top-24 hidden h-[340px] w-[340px] rounded-full border border-blue-200/30 lg:block"
         />
 
         <div className="relative mx-auto grid w-full max-w-360 gap-8 px-5 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-10 lg:px-12 lg:py-20">
@@ -227,7 +227,7 @@ export default function ElectraMartPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="#categories"
-                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-[#111116] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-700"
+                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-[#111116] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-700"
               >
                 Explore Categories
                 <ArrowRight
@@ -238,7 +238,7 @@ export default function ElectraMartPage() {
 
               <Link
                 href="/contact?interest=electramart"
-                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-violet-300 hover:text-violet-700"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
               >
                 Partner With Us
               </Link>
@@ -246,11 +246,11 @@ export default function ElectraMartPage() {
 
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200/80 pt-5 text-xs text-slate-500">
               <span className="flex items-center gap-2">
-                <Zap size={15} className="text-violet-600" />
+                <Zap size={15} className="text-blue-600" />
                 Electrical Products
               </span>
               <span className="flex items-center gap-2">
-                <Building2 size={15} className="text-violet-600" />
+                <Building2 size={15} className="text-blue-600" />
                 Industrial Supply
               </span>
             </div>
@@ -265,13 +265,13 @@ export default function ElectraMartPage() {
           >
             <div
               aria-hidden="true"
-              className="absolute inset-[10%] rounded-full bg-violet-300/25 blur-3xl"
+              className="absolute inset-[10%] rounded-full bg-blue-300/25 blur-3xl"
             />
 
-            <div className="relative overflow-hidden rounded-3xl border border-white/80 bg-white/75 p-3 shadow-2xl shadow-violet-950/[0.08] backdrop-blur-sm sm:p-5">
+            <div className="relative overflow-hidden rounded-3xl border border-white/80 bg-white/75 p-3 shadow-2xl shadow-blue-950/[0.08] backdrop-blur-sm sm:p-5">
               <div className="relative aspect-[5/4] overflow-hidden rounded-2xl bg-slate-100 sm:aspect-[6/4]">
                 <Image
-                  src="/images/electramart/electramart-hero.jpg"
+                  src="/images/products/electramart/electramart-hero.avif"
                   alt="Electrical and industrial products organised for commerce"
                   fill
                   priority
@@ -283,7 +283,7 @@ export default function ElectraMartPage() {
 
                 <div className="absolute left-4 top-4 rounded-xl border border-white/30 bg-white/90 px-3 py-2.5 shadow-lg backdrop-blur-md sm:left-5 sm:top-5">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-100 text-violet-700">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
                       <Store size={17} />
                     </span>
                     <div>
@@ -325,7 +325,7 @@ export default function ElectraMartPage() {
                     key={label}
                     className="flex flex-col items-center justify-center gap-2 rounded-xl border border-slate-100 bg-white p-3 text-center sm:flex-row sm:justify-start sm:px-4"
                   >
-                    <Icon size={18} className="text-violet-600" />
+                    <Icon size={18} className="text-blue-600" />
                     <span className="text-[10px] font-medium text-slate-600 sm:text-xs">
                       {label}
                     </span>
@@ -365,9 +365,9 @@ export default function ElectraMartPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: index * 0.06 }}
-                className="rounded-2xl border border-slate-200/80 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg hover:shadow-violet-950/[0.05] sm:p-6"
+                className="rounded-2xl border border-slate-200/80 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/[0.05] sm:p-6"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                   <Icon size={21} strokeWidth={1.7} />
                 </span>
 
@@ -447,7 +447,7 @@ export default function ElectraMartPage() {
                 className="relative rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                     <Icon size={22} strokeWidth={1.7} />
                   </span>
 
@@ -465,7 +465,7 @@ export default function ElectraMartPage() {
                 {index < steps.length - 1 && (
                   <ArrowRight
                     size={15}
-                    className="absolute -right-2.5 top-1/2 z-10 hidden text-violet-500 sm:block"
+                    className="absolute -right-2.5 top-1/2 z-10 hidden text-blue-500 sm:block"
                   />
                 )}
               </motion.article>
@@ -493,7 +493,7 @@ export default function ElectraMartPage() {
             <h2 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
               A Digital Foundation
               <br />
-              for <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">Industrial Commerce.</span>
+              for <span className="bg-linear-to-r from-blue-800 to-blue-300 bg-clip-text text-transparent">Industrial Commerce.</span>
             </h2>
 
             <p className="mt-5 text-sm leading-7 text-slate-300 sm:text-base">
@@ -504,7 +504,7 @@ export default function ElectraMartPage() {
 
             <Link
               href="/contact?interest=electramart"
-              className="group mt-7 inline-flex min-h-11 items-center gap-3 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-violet-100"
+              className="group mt-7 inline-flex min-h-11 items-center gap-3 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-blue-100"
             >
               Discuss a Partnership
               <ArrowRight
@@ -545,7 +545,7 @@ export default function ElectraMartPage() {
                 transition={{ duration: 0.4, delay: index * 0.06 }}
                 className="rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:p-5"
               >
-                <Icon size={22} className="text-violet-300" />
+                <Icon size={22} className="text-blue-300" />
 
                 <h3 className="mt-4 text-sm font-semibold">{title}</h3>
 
@@ -585,7 +585,7 @@ export default function ElectraMartPage() {
 
           <Link
             href="/contact?interest=electramart"
-            className="group inline-flex min-h-12 w-fit shrink-0 items-center justify-center gap-3 rounded-lg bg-violet-600 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-500"
+            className="group inline-flex min-h-12 w-fit shrink-0 items-center justify-center gap-3 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-500"
           >
             Talk to Our Team
             <ArrowRight

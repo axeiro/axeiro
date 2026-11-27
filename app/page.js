@@ -66,7 +66,7 @@ const products = [
     status: "R&D",
     tone: "coral",
     icon: FaChartColumn,
-    image: "/images/products/algo.jpg",
+    image: "/images/products/algo.avif",
     href: "/products/algo",
   },
   {

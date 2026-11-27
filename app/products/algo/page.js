@@ -105,7 +105,7 @@ const principles = [
 ];
 
 const gradientText =
-  "bg-gradient-to-r from-violet-600 via-violet-600 to-fuchsia-500 bg-clip-text text-transparent";
+  "bg-gradient-to-r from-blue-600 via-blue-600 to-blue-500 bg-clip-text text-transparent";
 
 const reveal = {
   hidden: { opacity: 0, y: 22 },
@@ -142,9 +142,9 @@ function CapabilityCard({ item, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, delay: index * 0.06 }}
-      className="group rounded-2xl border border-slate-200/80 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-xl hover:shadow-violet-950/[0.05] sm:p-6"
+      className="group rounded-2xl border border-slate-200/80 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/[0.05] sm:p-6"
     >
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600 transition-colors group-hover:bg-violet-600 group-hover:text-white">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
         <Icon size={22} strokeWidth={1.7} />
       </span>
 
@@ -173,7 +173,7 @@ export default function AlgoPage() {
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(139,130,255,0.16)_1px,transparent_1px),linear-gradient(90deg,rgba(139,130,255,0.16)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_right,transparent,black)]"
+          className="absolute inset-0 opacity-20 bg-[linear-gradient(rgba(139,130,255,0.16)_1px,transparent_1px),linear-gradient(90deg,rgba(139,130,255,0.16)_1px,transparent_1px)] bg-size-[48px_48px] mask-[linear-gradient(to_right,transparent,black)]"
         />
 
         <div className="relative mx-auto grid w-full max-w-360 gap-8 px-5 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12 lg:px-12 lg:py-24">
@@ -181,7 +181,7 @@ export default function AlgoPage() {
             initial="hidden"
             animate="visible"
             variants={reveal}
-            className="relative z-10 max-w-[610px]"
+            className="relative z-10 max-w-152.5"
           >
             <SectionLabel dark>Axeiro Algo</SectionLabel>
 
@@ -190,7 +190,7 @@ export default function AlgoPage() {
               <br />
               the Future of
               <br />
-              <span className="bg-gradient-to-r from-violet-300 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-800 via-blue-600 to-blue-400 bg-clip-text text-transparent">
                 Trading Systems.
               </span>
             </h1>
@@ -204,7 +204,7 @@ export default function AlgoPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="#infrastructure"
-                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-500"
+                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-500"
               >
                 Explore the Infrastructure
                 <ArrowRight
@@ -215,7 +215,7 @@ export default function AlgoPage() {
 
               <Link
                 href="/contact?interest=axeiro-algo"
-                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition hover:border-violet-400 hover:bg-white/[0.08]"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition hover:border-blue-400 hover:bg-white/[0.08]"
               >
                 Discuss a Collaboration
               </Link>
@@ -223,15 +223,15 @@ export default function AlgoPage() {
 
             <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 pt-5 text-xs text-slate-400">
               <span className="flex items-center gap-2">
-                <Database size={15} className="text-violet-300" />
+                <Database size={15} className="text-blue-300" />
                 Market Data
               </span>
               <span className="flex items-center gap-2">
-                <Activity size={15} className="text-violet-300" />
+                <Activity size={15} className="text-blue-300" />
                 Strategy Systems
               </span>
               <span className="flex items-center gap-2">
-                <Terminal size={15} className="text-violet-300" />
+                <Terminal size={15} className="text-blue-300" />
                 Backend Infrastructure
               </span>
             </div>
@@ -246,13 +246,13 @@ export default function AlgoPage() {
           >
             <div
               aria-hidden="true"
-              className="absolute inset-[10%] rounded-full bg-violet-600/20 blur-3xl"
+              className="absolute inset-[10%] rounded-full bg-blue-600/20 blur-3xl"
             />
 
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b0d1a]/90 p-3 shadow-2xl shadow-violet-950/20 backdrop-blur-xl sm:p-5">
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b0d1a]/90 p-3 shadow-2xl shadow-blue-950/20 backdrop-blur-xl sm:p-5">
               <div className="flex items-center justify-between border-b border-white/10 px-2 pb-4">
                 <div>
-                  <p className="text-[10px] font-semibold tracking-[0.18em] text-violet-300">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] text-blue-300">
                     AXEIRO / ALGO
                   </p>
                   <p className="mt-1 text-sm font-medium text-white">
@@ -260,15 +260,15 @@ export default function AlgoPage() {
                   </p>
                 </div>
 
-                <span className="inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1.5 text-[10px] text-violet-200">
-                  <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/10 px-3 py-1.5 text-[10px] text-blue-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
                   Research & Development
                 </span>
               </div>
 
-              <div className="relative mt-3 aspect-[5/4] overflow-hidden rounded-xl bg-[#090b17] sm:aspect-[6/4]">
+              <div className="relative mt-3 aspect-5/4 overflow-hidden rounded-xl bg-[#090b17] sm:aspect-6/4">
                 <Image
-                  src="/images/algo/algo-hero.jpg"
+                  src="/images/products/algo/hero.avif"
                   alt="Financial market data and algorithmic trading workstation"
                   fill
                   priority
@@ -276,7 +276,7 @@ export default function AlgoPage() {
                   className="object-cover opacity-80"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070914]/90 via-[#070914]/15 to-[#070914]/10" />
+                <div className="absolute inset-0 bg-linear-to-t from-[#070914]/90 via-[#070914]/15 to-[#070914]/10" />
 
                 <div className="absolute inset-x-4 top-4 flex flex-wrap gap-2 sm:inset-x-5 sm:top-5">
                   {[
@@ -294,7 +294,7 @@ export default function AlgoPage() {
                 </div>
 
                 <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5">
-                  <p className="text-[10px] tracking-[0.16em] text-violet-300">
+                  <p className="text-[10px] tracking-[0.16em] text-blue-300">
                     DATA → LOGIC → INSIGHT
                   </p>
 
@@ -316,7 +316,7 @@ export default function AlgoPage() {
                     key={label}
                     className="flex flex-col items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-center sm:flex-row sm:justify-center sm:gap-2 sm:px-2"
                   >
-                    <Icon size={16} className="shrink-0 text-violet-300" />
+                    <Icon size={16} className="shrink-0 text-blue-300" />
                     <span className="text-[9px] text-slate-300 sm:text-[10px]">
                       {label}
                     </span>
@@ -397,7 +397,7 @@ export default function AlgoPage() {
                   className="relative rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                       <Icon size={22} strokeWidth={1.7} />
                     </span>
 
@@ -415,7 +415,7 @@ export default function AlgoPage() {
                   {index < infrastructure.length - 1 && (
                     <ArrowRight
                       size={16}
-                      className="absolute -right-2.5 top-1/2 z-10 hidden text-violet-500 lg:block"
+                      className="absolute -right-2.5 top-1/2 z-10 hidden text-blue-500 lg:block"
                     />
                   )}
                 </motion.article>
@@ -423,8 +423,8 @@ export default function AlgoPage() {
             )}
           </div>
 
-          <div className="mt-5 flex items-center gap-3 rounded-xl border border-violet-100 bg-violet-50/70 p-4 sm:p-5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-violet-600">
+          <div className="mt-5 flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600">
               <Network size={21} />
             </span>
 
@@ -448,7 +448,7 @@ export default function AlgoPage() {
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-15 [background-image:linear-gradient(rgba(139,130,255,0.16)_1px,transparent_1px),linear-gradient(90deg,rgba(139,130,255,0.16)_1px,transparent_1px)] [background-size:44px_44px]"
+          className="absolute inset-0 opacity-15 bg-[linear-gradient(rgba(139,130,255,0.16)_1px,transparent_1px),linear-gradient(90deg,rgba(139,130,255,0.16)_1px,transparent_1px)] bg-size-[44px_44px]"
         />
 
         <div className="relative mx-auto grid w-full max-w-360 gap-9 px-5 sm:px-8 md:grid-cols-[1fr_0.85fr] md:items-center lg:gap-16 lg:px-12">
@@ -458,7 +458,7 @@ export default function AlgoPage() {
             <h2 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
               Reliability Is
               <br />
-              Part of the <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">Strategy.</span>
+              Part of the <span className="bg-linear-to-r from-blue-800 to-blue-300 bg-clip-text text-transparent">Strategy.</span>
             </h2>
 
             <p className="mt-5 text-sm leading-7 text-slate-300 sm:text-base">
@@ -476,9 +476,9 @@ export default function AlgoPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: index * 0.07 }}
-                className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.035] p-4 transition-colors hover:border-violet-400/30 sm:p-5"
+                className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.035] p-4 transition-colors hover:border-blue-400/30 sm:p-5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-300">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10 text-blue-300">
                   <Icon size={21} strokeWidth={1.6} />
                 </span>
 
@@ -550,15 +550,15 @@ export default function AlgoPage() {
                   <span
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
                       index === 0
-                        ? "bg-violet-600 text-white"
-                        : "border border-violet-200 bg-violet-50 text-violet-700"
+                        ? "bg-blue-600 text-white"
+                        : "border border-blue-200 bg-blue-50 text-blue-700"
                     }`}
                   >
                     {item.number}
                   </span>
 
                   {index < 2 && (
-                    <span className="mt-2 w-px flex-1 bg-violet-200" />
+                    <span className="mt-2 w-px flex-1 bg-blue-200" />
                   )}
                 </div>
 
@@ -594,7 +594,7 @@ export default function AlgoPage() {
             <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-[-0.055em] sm:text-4xl lg:text-5xl">
               Interested in
               <br />
-              <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-800 to-blue-300 bg-clip-text text-transparent">
                 Trading Infrastructure?
               </span>
             </h2>
@@ -607,7 +607,7 @@ export default function AlgoPage() {
 
           <Link
             href="/contact?interest=axeiro-algo"
-            className="group inline-flex min-h-12 w-fit shrink-0 items-center justify-center gap-3 rounded-lg bg-violet-600 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-500"
+            className="group inline-flex min-h-12 w-fit shrink-0 items-center justify-center gap-3 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-500"
           >
             Talk to Our Team
             <ArrowRight

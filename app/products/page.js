@@ -33,7 +33,7 @@ const products = [
     status: "In Development",
     tone: "blue",
     icon: Cloud,
-    image: "/images/products/cloud.jpg",
+    image: "/images/products/axeiro-cloud.avif",
     href: "/products/cloud",
     capabilities: [
       "Application deployment",
@@ -51,7 +51,7 @@ const products = [
     status: "Prototype",
     tone: "emerald",
     icon: ShieldCheck,
-    image: "/images/products/safety.jpg",
+    image: "/images/products/asi.avif",
     href: "/products/safety",
     capabilities: [
       "Edge AI and sensing",
@@ -69,7 +69,7 @@ const products = [
     status: "Building",
     tone: "amber",
     icon: ShoppingCart,
-    image: "/images/products/electramart.jpg",
+    image: "/images/products/electramart.avif",
     href: "/products/electramart",
     capabilities: [
       "Product discovery",
@@ -87,7 +87,7 @@ const products = [
     status: "R&D",
     tone: "rose",
     icon: ChartNoAxesColumn,
-    image: "/images/products/algo.jpg",
+    image: "/images/products/algo.avif",
     href: "/products/algo",
     capabilities: [
       "Trading system foundations",
@@ -105,7 +105,7 @@ const products = [
     status: "Concept",
     tone: "blue",
     icon: Box,
-    image: "/images/products/forge.jpg",
+    image: "/images/products/axeiro-forge.avif",
     href: "/products/forge",
     capabilities: [
       "Developer workflows",
@@ -226,7 +226,7 @@ function ProductCard({ product, index }) {
         />
 
         <span
-          className={`absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-xl border border-white/80 shadow-sm ${style.icon}`}
+          className={`absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-xl border border-white/80 shadow-sm z-30 ${style.icon}`}
         >
           <Icon size={20} strokeWidth={1.7} />
         </span>
