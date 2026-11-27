@@ -55,7 +55,7 @@ export default function Navbar() {
 
   return (
    <header
-  className={`sticky left-0 top-0 z-50 w-full transition-transform duration-500 ease-in-out ${
+  className={`sticky left-0 top-0 z-50 w-full transition-transform duration-500 ease-in-out  ${
     hidden ? "-translate-y-full" : "translate-y-0"
   }`}
 >

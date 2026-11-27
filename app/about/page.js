@@ -173,7 +173,7 @@ const reveal = {
 };
 
 const purpleGradient =
-  "bg-gradient-to-r from-blue-600 via-blue-600 to-blue-500 bg-clip-text text-transparent";
+  "bg-linear-to-r from-blue-800 via-blue-600 to-blue-300 bg-clip-text text-transparent";
 
 /* Shared horizontal padding + max width so every section lines up. */
 const container = "mx-auto w-full max-w-360 px-5 sm:px-8 lg:px-12";
@@ -411,7 +411,7 @@ export default function AboutPage() {
               <h2 className="mt-5 text-[2rem] font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
                 A Smarter World
                 <br />
-                <span className="bg-gradient-to-r from-blue-300 to-blue-300 bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-blue-800 to-blue-300 bg-clip-text text-transparent">
                   Through Technology.
                 </span>
               </h2>

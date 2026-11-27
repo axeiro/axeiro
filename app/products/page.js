@@ -174,7 +174,7 @@ const reveal = {
 };
 
 const gradientText =
-  "bg-gradient-to-r from-blue-800 via-blue-600 to-blue-500 bg-clip-text text-transparent";
+  "bg-gradient-to-r from-blue-800 via-blue-600 to-blue-300 bg-clip-text text-transparent";
 
 function Reveal({ children, className = "" }) {
   return (
@@ -373,7 +373,8 @@ export default function ProductsPage() {
 
             <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/60 p-3 shadow-2xl shadow-blue-950/[0.07] backdrop-blur-sm sm:p-5">
               <Image
-                src="/images/axeiro-ecosystem.png"
+                // src="/images/axeiro-ecosystem.png"
+                src="/images/products/product-hero.png"
                 alt="Axeiro's connected product ecosystem"
                 width={900}
                 height={850}
