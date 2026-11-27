@@ -1,93 +1,101 @@
-
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-
-const toneStyles = {
-  violet: {
-    icon: " text-[#6336f5]",
-    badge: "border-[#dcd0ff] bg-[#f4f0ff] text-[#6336f5]",
-  },
-  coral: {
-    icon: " text-[#e46c4f]",
-    badge: "border-[#f6d5ca] bg-[#fff5f1] text-[#c65c42]",
-  },
-  amber: {
-    icon: " text-[#b77a13]",
-    badge: "border-[#f0dfb9] bg-[#fff8e9] text-[#9a6710]",
-  },
-};
+import { ArrowRight } from "lucide-react";
 
 export default function ProductCard({ product, index = 0 }) {
   const Icon = product.icon;
-  const tone = toneStyles[product.tone] || toneStyles.violet;
 
   return (
     <motion.article
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white p-5 transition-colors duration-300 hover:border-[#6336f5]/30 sm:p-6"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#252235] bg-[#08080c] transition-colors duration-300 hover:border-[#6336f5]/60"
       initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.5, delay: index * 0.06 }}
       whileHover={{ y: -4 }}
     >
-      {/* Product heading */}
-      <div className="mb-5 flex items-start gap-3.5">
-        <span
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tone.icon}`}
-        >
-          <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
-        </span>
+      {/* Product visual */}
+      <div className="relative aspect-[1.05/1] w-full shrink-0 overflow-hidden">
 
-        <div className="min-w-0 pt-0.5">
-          <h3 className="text-[17px] font-semibold tracking-[-0.035em] text-[#171717]">
-            {product.name}
-          </h3>
-          <p className="mt-1 text-xs leading-relaxed text-[#858585]">
-            {product.subtitle}
-          </p>
-        </div>
-      </div>
+        {/* Background gradient */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#1b1535_0%,#10101c_55%,#08080c_100%)]" />
 
-      {/* Product image */}
-      <Link
-        href={product.href}
-        aria-label={`Explore ${product.name}`}
-        className="relative mb-5 block aspect-[1.65/1] outline-none focus-visible:ring-2 focus-visible:ring-[#6336f5] focus-visible:ring-offset-2"
-      >
-        <Image
-          src={product.image}
-          alt={`${product.name} visual`}
-          fill
-          sizes="(max-width: 639px) 90vw, (max-width: 1023px) 42vw, (max-width: 1440px) 25vw, 420px"
-          className=" transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-        />
-      </Link>
+        {/* Product icon */}
+        {Icon && (
+          <div className="absolute left-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/5 bg-[#211b35]/90 backdrop-blur-md">
+            <Icon
+              size={18}
+              strokeWidth={1.8}
+              className="text-[#a078ff]"
+              aria-hidden="true"
+            />
+          </div>
+        )}
 
-      {/* Description */}
-      <p className="mb-6 flex-1 text-[13px] leading-[1.85] text-[#6e6e6e]">
-        {product.description}
-      </p>
-
-      {/* Card footer */}
-      <div className="flex items-center justify-between border-t border-black/[0.07] pt-4">
-        <span
-          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-medium tracking-[0.04em] ${tone.badge}`}
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-current" />
-          {product.status}
-        </span>
-
+        {/* Product image */}
         <Link
           href={product.href}
-          aria-label={`View ${product.name}`}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-[#555] transition-all duration-300 hover:border-[#6336f5] hover:bg-[#6336f5] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6336f5]"
+          aria-label={`Explore ${product.name}`}
+          className="absolute inset-0 block"
         >
-          <ArrowUpRight size={16} strokeWidth={1.7} />
+          <Image
+            src={product.image}
+            alt={`${product.name} visual`}
+            fill
+            sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, (max-width: 1279px) 30vw, 20vw"
+            className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+          />
         </Link>
+
+        {/* Bottom image fade */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[28%] bg-linear-to-t from-[#08080c] via-[#08080c]/40 to-transparent" />
+      </div>
+
+      {/* Product content */}
+      <div className="relative z-10 flex flex-1 flex-col px-5 pb-5">
+
+        {/* Product name */}
+        <Link
+          href={product.href}
+          className="w-fit"
+        >
+          <h3 className="text-[17px] font-semibold leading-[1.45] tracking-[-0.035em] text-white transition-colors duration-300 group-hover:text-[#c4adff]">
+            {product.name}
+          </h3>
+        </Link>
+
+        {/* Product subtitle */}
+        {product.subtitle && (
+          <p className="mt-0.5 text-[14px] font-medium leading-[1.5] tracking-[-0.025em] text-[#dedee5]">
+            {product.subtitle}
+          </p>
+        )}
+
+        {/* Product description */}
+        <p className="mt-3 mb-5 text-[13px] leading-[1.7] text-[#a1a1aa]">
+          {product.description}
+        </p>
+
+        {/* Card footer */}
+        <div className="mt-auto flex items-center justify-between">
+
+          {/* Explore button */}
+          <Link
+            href={product.href}
+            aria-label={`View ${product.name}`}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#39334d] bg-[#14121f] text-white transition-all duration-300 hover:border-[#8b5cf6] hover:bg-[#6336f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6336f5]"
+          >
+            <ArrowRight
+              size={17}
+              strokeWidth={1.8}
+              className="transition-transform duration-300 group-hover:translate-x-0.5"
+            />
+          </Link>
+
+        </div>
       </div>
     </motion.article>
   );

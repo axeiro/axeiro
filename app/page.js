@@ -28,8 +28,7 @@ const products = [
   {
     name: "Axeiro Cloud",
     subtitle: "Deployment & Infrastructure Platform",
-    description:
-      "Simplify deployment, scaling and infrastructure management.",
+    description: "Simplify deployment, scaling and infrastructure management.",
     status: "R&D",
     tone: "blue",
     icon: FaCloud,
@@ -61,8 +60,7 @@ const products = [
   {
     name: "Axeiro Algo",
     subtitle: "Trading Infrastructure",
-    description:
-      "High-performance infrastructure for data-driven strategies.",
+    description: "High-performance infrastructure for data-driven strategies.",
     status: "R&D",
     tone: "coral",
     icon: FaChartColumn,
@@ -77,7 +75,7 @@ const products = [
     status: "Concept",
     tone: "blue",
     icon: FaBox,
-    image: "/images/products/axeiro-forge.png",
+    image: "/images/products/forge.png",
     href: "/products/forge",
   },
 ];
@@ -140,7 +138,6 @@ const reveal = {
   },
 };
 
-
 function Reveal({ children, className = "", ...props }) {
   return (
     <motion.div
@@ -162,7 +159,6 @@ export default function HomePage() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden">
         {/* Radar rings behind the ecosystem */}
-        
 
         <div className="relative mx-auto grid min-h-155 w-full max-w-360 items-center gap-4 px-5 py-6 sm:px-8 sm:py-16 lg:grid-cols-[0.83fr_1.17fr] lg:gap-0 lg:px-12 lg:py-12">
           {/* Hero copy */}
@@ -183,10 +179,10 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-6 max-w-117.5 text-sm leading-[1.75] text-slate-600 sm:text-base">
-              Axeiro is an early-stage technology company building products
-              and infrastructure across cloud, safety, commerce and developer
-              tools — while partnering with businesses to turn complex ideas
-              into real-world systems.
+              Axeiro is an early-stage technology company building products and
+              infrastructure across cloud, safety, commerce and developer tools
+              — while partnering with businesses to turn complex ideas into
+              real-world systems.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -212,73 +208,121 @@ export default function HomePage() {
             <a
               href="#products"
               className="mt-9 inline-flex items-center gap-3 text-xs font-medium text-slate-500 transition hover:text-blue-800"
-            >                
-            <CgMouse size={22} />
-              
+            >
+              <CgMouse size={22} />
               Scroll to explore
             </a>
           </motion.div>
 
           {/* Ecosystem illustration */}
           <Image
-              src="/images/home/AXEIRO Futuristic Tech Ecosystem.png"
-              alt="Axeiro ecosystem connecting cloud, safety, commerce, trading and developer infrastructure"
-              width={1100}
-              height={1000}
-              priority
-              sizes="(max-width: 1023px) 100vw, 58vw"
-              className="relative h-auto w-full "
-            />
+            src="/images/home/products.png"
+            alt="Axeiro ecosystem connecting cloud, safety, commerce, trading and developer infrastructure"
+            width={1100}
+            height={1000}
+            priority
+            sizes="(max-width: 1023px) 100vw, 58vw"
+            className="relative h-auto w-full "
+          />
         </div>
       </section>
 
       {/* PRODUCTS */}
+
       <section
         id="products"
-        className="scroll-mt-20 py-14 sm:py-16 lg:py-20"
+        className="scroll-mt-20 overflow-hidden bg-black py-14 sm:py-16 lg:py-20"
       >
         <div className="mx-auto w-full max-w-360 px-5 sm:px-8 lg:px-12">
-          <Reveal className="mb-7 flex flex-col gap-5 md:mb-8 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-3xl">
-              <SectionLabel>
-                Our products
-                </SectionLabel>
-
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.055em] text-[#111116] sm:text-4xl">
-                A Portfolio in Progress
+          {/* Section Header */}
+          <Reveal className="mb-8 grid grid-cols-1 gap-6 lg:mb-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+            {/* Left Content */}
+            <div>
+              <SectionLabel>Our Products</SectionLabel>
+              <h2 className="mt-4 text-3xl font-semibold leading-[1.12] tracking-[-0.045em] text-white sm:text-4xl lg:text-[44px]">
+                A Portfolio in
+                <br className="hidden sm:block" />
+                <span className="bg-linear-to-r from-blue-800 via-cyan-300 to-blue-300 bg-clip-text text-transparent"> Progress.</span>
               </h2>
+            </div>
 
-              <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600 sm:text-base">
+            {/* Right Content */}
+            <div className="flex flex-col gap-4">
+              <p className="max-w-xl text-sm leading-7 text-[#a1a1aa] sm:text-base">
                 We are building a set of technology products designed to solve
                 real-world problems. Each product is at a different stage of
                 development.
               </p>
-            </div>
 
-            <Link
-              href="/roadmap"
-              className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
-            >
-              View Full Roadmap
-              <FaArrowRight
-                size={12}
-                className="transition-transform group-hover:translate-x-1"
-              />
-            </Link>
+              <Link
+                href="/roadmap"
+                className="group inline-flex w-fit items-center gap-3 self-start text-xs font-semibold text-[#9b51ff] transition-colors hover:text-violet-300 lg:self-end"
+              >
+                View Full Roadmap
+                <FaArrowRight
+                  size={12}
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {/* Product Cards */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {products.map((product, index) => (
-              <ProductCard
-                key={product.name}
-                product={product}
-                index={index}
-              />
+              <ProductCard key={product.name} product={product} index={index} />
             ))}
           </div>
         </div>
       </section>
 
+      {/* WHY AXEIRO */}
+      <section id="about" className="py-14 sm:py-16 lg:py-20">
+        <div className="mx-auto grid w-full max-w-360 gap-8 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:px-12">
+          <Reveal className="max-w-xl">
+            <SectionLabel>Why Axeiro</SectionLabel>
+
+            <h2 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
+              A Practical Approach
+              <br />
+              to <span className="text-blue-800">Real-World Problems.</span>
+            </h2>
+
+            <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+              We combine deep technical expertise with a product mindset to
+              build technology that creates real value for people, businesses
+              and communities.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {principles.map(({ icon: Icon, title, description }, index) => (
+              <motion.article
+                key={title}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={reveal}
+                transition={{ delay: index * 0.06 }}
+                className="group rounded-xl border border-slate-200/80 bg-white/80 p-5 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/45 sm:p-6"
+              >
+                <span className="flex h-9 w-9 items-center justify-center text-blue-700 transition group-hover:text-blue-800">
+                  <Icon size={25} aria-hidden="true" />
+                </span>
+
+                <h3 className="mt-4 text-sm font-semibold text-slate-950 sm:text-base">
+                  {title}
+                </h3>
+
+                <p className="mt-1.5 text-xs leading-5 text-slate-600 sm:text-sm">
+                  {description}
+                </p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+      
       {/* ENGINEERING */}
       <section
         id="engineering"
@@ -384,52 +428,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* WHY AXEIRO */}
-      <section id="about" className="py-14 sm:py-16 lg:py-20">
-        <div className="mx-auto grid w-full max-w-360 gap-8 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:px-12">
-          <Reveal className="max-w-xl">
-            <SectionLabel>Why Axeiro</SectionLabel>
-
-            <h2 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
-              A Practical Approach
-              <br />
-              to <span className="text-blue-800">Real-World Problems.</span>
-            </h2>
-
-            <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              We combine deep technical expertise with a product mindset to
-              build technology that creates real value for people, businesses
-              and communities.
-            </p>
-          </Reveal>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {principles.map(({ icon: Icon, title, description }, index) => (
-              <motion.article
-                key={title}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                variants={reveal}
-                transition={{ delay: index * 0.06 }}
-                className="group rounded-xl border border-slate-200/80 bg-white/80 p-5 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/45 sm:p-6"
-              >
-                <span className="flex h-9 w-9 items-center justify-center text-blue-700 transition group-hover:text-blue-800">
-                  <Icon size={25} aria-hidden="true" />
-                </span>
-
-                <h3 className="mt-4 text-sm font-semibold text-slate-950 sm:text-base">
-                  {title}
-                </h3>
-
-                <p className="mt-1.5 text-xs leading-5 text-slate-600 sm:text-sm">
-                  {description}
-                </p>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CTA */}
       <section
@@ -462,9 +460,9 @@ export default function HomePage() {
               Have a product idea
               <br />
               or a{" "}
-             <span className="bg-linear-to-r from-blue-800 via-cyan-300 to-blue-300 bg-clip-text text-transparent">
-  technical challenge?
-</span>
+              <span className="bg-linear-to-r from-blue-800 via-cyan-300 to-blue-300 bg-clip-text text-transparent">
+                technical challenge?
+              </span>
             </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-6 text-slate-200 sm:text-base sm:leading-7">
