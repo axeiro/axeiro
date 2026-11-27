@@ -32,7 +32,7 @@ const products = [
     status: "In Development",
     tone: "blue",
     icon: Cloud,
-    image: "/images/products/cloud.jpg",
+    image: "/images/products/cloud.png",
     href: "/products/cloud",
   },
   {
@@ -42,7 +42,7 @@ const products = [
     status: "Prototype",
     tone: "coral",
     icon: ShieldCheck,
-    image: "/images/products/safety.jpg",
+    image: "/images/products/asi.png",
     href: "/products/safety",
   },
   {
@@ -52,7 +52,7 @@ const products = [
     status: "Building",
     tone: "amber",
     icon: ShoppingCart,
-    image: "/images/products/electramart.jpg",
+    image: "/images/products/electramart.png",
     href: "/products/electramart",
   },
   {
@@ -62,7 +62,7 @@ const products = [
     status: "R&D",
     tone: "coral",
     icon: ChartNoAxesColumn,
-    image: "/images/products/algo.jpg",
+    image: "/images/products/algo.png",
     href: "/products/algo",
   },
   {
@@ -72,7 +72,7 @@ const products = [
     status: "Concept",
     tone: "blue",
     icon: Box,
-    image: "/images/products/forge.jpg",
+    image: "/images/products/forge.png",
     href: "/products/forge",
   },
 ];
@@ -172,8 +172,8 @@ const reveal = {
   },
 };
 
-const purpleGradient =
-  "bg-linear-to-r from-blue-800 via-blue-600 to-blue-300 bg-clip-text text-transparent";
+const blueGradient =
+  "bg-linear-to-r from-blue-800 via-blue-500 to-blue-300 bg-clip-text text-transparent";
 
 /* Shared horizontal padding + max width so every section lines up. */
 const container = "mx-auto w-full max-w-360 px-5 sm:px-8 lg:px-12";
@@ -243,7 +243,7 @@ export default function AboutPage() {
                 <br />
                 Technology for a
                 <br />
-                <span className={purpleGradient}>Smarter World.</span>
+                <span className={blueGradient}>Smarter World.</span>
               </h1>
 
               <p className="mt-5 max-w-[500px] text-[15px] leading-7 text-slate-600 md:mt-6 md:text-base">
@@ -335,7 +335,7 @@ export default function AboutPage() {
               <SectionLabel>Our mission</SectionLabel>
 
               <h2 className="mt-5 text-[2rem] font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-[42px]">
-                Solve <span className={purpleGradient}>Real Problems</span>
+                Solve <span className={blueGradient}>Real Problems</span>
                 <br />
                 with Technology.
               </h2>
@@ -383,68 +383,136 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* VISION */}
-        <section className="relative isolate overflow-hidden bg-[#080711] py-16 text-white lg:py-20">
+{/* VISION */}
+<section className="relative isolate overflow-hidden bg-[#020b18] text-white">
+
+  {/* Full-width Background Image */}
+  <div
+    aria-hidden="true"
+    className="absolute inset-0 bg-cover bg-[62%_center] bg-no-repeat md:bg-center"
+    style={{
+      backgroundImage: "url('/images/about/vision.png')",
+    }}
+  />
+
+  {/* Left Gradient — Text Readability */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-linear-to-r from-[#020b18]/95 via-[#020b18]/35 to-transparent"
+  />
+
+  {/* Top Gradient */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#020b18]/85 via-[#020b18]/10 to-transparent"
+  />
+
+  {/* Bottom Gradient */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-x-0 bottom-0 h-[25%] bg-linear-to-t from-[#020b18]/60 to-transparent"
+  />
+
+  {/* Subtle Blue Atmospheric Glow */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_55%_35%,rgba(37,99,235,0.12),transparent_60%)]"
+  />
+
+  {/* Additional Mobile Overlay */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-[#020b18]/40 md:hidden"
+  />
+
+  {/* Section Content */}
+  <div
+    className={`${container} relative z-10 grid min-h-120 gap-10 py-14 sm:py-16 md:grid-cols-[1fr_0.55fr] md:items-start lg:min-h-140 lg:grid-cols-[1fr_0.42fr] lg:gap-20 lg:py-20 xl:min-h-150`}
+  >
+
+    {/* Left — Vision Statement */}
+    <Reveal className="relative max-w-2xl">
+
+      <SectionLabel dark>
+        Our vision
+      </SectionLabel>
+
+      <h2 className="mt-5 text-[clamp(2rem,4vw,3.6rem)] font-semibold leading-[1.08] tracking-[-0.055em] text-white">
+        A Smarter World
+        <br />
+
+        <span className="bg-linear-to-r from-[#0099ff] via-[#22b8ed] to-[#67d5ff] bg-clip-text text-transparent">
+          Through Technology.
+        </span>
+      </h2>
+
+      <p className="mt-6 max-w-115 text-sm leading-7 text-slate-200 sm:text-base sm:leading-8">
+        We envision a future where modern infrastructure, AI and
+        connected systems make people, businesses and cities safer,
+        more efficient and more empowered.
+      </p>
+
+    </Reveal>
+
+    {/* Right — Vision Pillars */}
+    <div className="grid w-full grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:max-w-85 md:grid-cols-1 md:justify-self-end md:gap-4">
+
+      {visionItems.map(({ icon: Icon, title }, index) => (
+        <motion.div
+          key={title}
+          initial={{ opacity: 0, x: 20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: 0.5,
+            delay: index * 0.09,
+            ease: "easeOut",
+          }}
+          className="group relative isolate flex min-h-18 items-center gap-4 overflow-hidden rounded-xl border border-blue-300/10 bg-[#142c48]/65 px-4 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-md transition-all duration-300 hover:border-blue-400/40 hover:bg-[#17385c]/80 sm:px-5"
+        >
+
+          {/* Card Background Glow */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-cover bg-[62%_center] md:bg-center"
-            style={{ backgroundImage: "url('/images/about-work-with-us-bg.png')" }}
+            className="pointer-events-none absolute inset-0 bg-linear-to-r from-blue-500/10 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100"
           />
 
-          {/* Mobile: even overlay for legibility. md+: left-weighted like desktop. */}
+          {/* Top Highlight */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#05050c]/90 via-[#080711]/70 to-[#05050c]/92 md:bg-gradient-to-r md:from-[#05050c]/95 md:via-[#080711]/65 md:to-[#05050c]/80"
+            className="absolute inset-x-4 top-0 h-px bg-linear-to-r from-transparent via-blue-300/20 to-transparent"
           />
 
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_55%_50%,rgba(124,58,237,0.22),transparent_55%)]"
-          />
+          {/* Icon Container */}
+          <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-400/20 bg-linear-to-br from-[#1766ac]/60 to-[#0b315c]/80 text-blue-200 shadow-[0_0_20px_rgba(37,99,235,0.12)] transition-all duration-300 group-hover:border-blue-400/50 group-hover:text-white">
 
-          <div
-            className={`${container} relative grid gap-9 md:grid-cols-[1fr_0.6fr] md:items-center lg:grid-cols-[1fr_0.42fr] lg:gap-16`}
-          >
-            <Reveal className="max-w-xl">
-              <SectionLabel dark>Our vision</SectionLabel>
+            <Icon
+              size={23}
+              strokeWidth={1.7}
+              className="transition-transform duration-300 group-hover:scale-110"
+            />
 
-              <h2 className="mt-5 text-[2rem] font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
-                A Smarter World
-                <br />
-                <span className="bg-linear-to-r from-blue-800 to-blue-300 bg-clip-text text-transparent">
-                  Through Technology.
-                </span>
-              </h2>
+          </span>
 
-              <p className="mt-5 max-w-lg text-[15px] leading-7 text-slate-200/90 sm:text-base">
-                We envision a future where modern infrastructure, AI and
-                connected systems make people, businesses and cities safer,
-                more efficient and more empowered.
-              </p>
-            </Reveal>
+          {/* Vision Title */}
+          <span className="relative text-sm font-semibold leading-tight tracking-[-0.015em] text-white sm:text-[15px]">
+            {title}
+          </span>
 
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-4">
-              {visionItems.map(({ icon: Icon, title }, index) => (
-                <motion.div
-                  key={title}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: index * 0.06 }}
-                  className="flex flex-col items-start gap-3 rounded-xl border border-white/10 bg-white/[0.05] p-4 backdrop-blur-sm md:flex-row md:items-center"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-blue-200">
-                    <Icon size={19} strokeWidth={1.6} />
-                  </span>
+        </motion.div>
+      ))}
 
-                  <span className="text-[13px] font-medium leading-tight text-white sm:text-sm">
-                    {title}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
+    </div>
+
+  </div>
+
+  {/* Subtle Bottom Border */}
+  <div
+    aria-hidden="true"
+    className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-blue-400/30 to-transparent"
+  />
+
+</section>
 
         {/* JOURNEY */}
         <section className="py-14 sm:py-16 lg:py-20">
@@ -457,7 +525,7 @@ export default function AboutPage() {
               <h2 className="mt-5 text-[2rem] font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl">
                 Early Stage.
                 <br />
-                A Bigger <span className={purpleGradient}>Journey Ahead.</span>
+                A Bigger <span className={blueGradient}>Journey Ahead.</span>
               </h2>
 
               <p className="mt-4 text-[15px] leading-7 text-slate-600 sm:text-sm sm:leading-6">
@@ -528,7 +596,7 @@ export default function AboutPage() {
 
                 <h2 className="mt-4 text-[2rem] font-semibold leading-[1.1] tracking-[-0.055em] sm:text-4xl">
                   A Portfolio of{" "}
-                  <span className={purpleGradient}>Technology Products.</span>
+                  <span className={blueGradient}>Technology Products.</span>
                 </h2>
 
                 <p className="mt-3 text-[15px] leading-7 text-slate-600 sm:text-base sm:leading-6">
@@ -572,103 +640,196 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* PRINCIPLES */}
-        <section className="py-14 sm:py-16 lg:py-20">
-          <div
-            className={`${container} grid gap-7 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:gap-12`}
-          >
-            <Reveal>
-              <SectionLabel>Why Axeiro</SectionLabel>
+{/* PRINCIPLES */}
+<section className="relative isolate overflow-hidden py-14 sm:py-16 lg:py-20">
 
-              <h2 className="mt-5 text-[2rem] font-semibold leading-tight tracking-[-0.055em] sm:text-4xl">
-                Built on{" "}
-                <span className={purpleGradient}>Strong Principles.</span>
-              </h2>
-            </Reveal>
+  <div className={`${container} relative`}>
 
-            <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-              {principles.map(({ icon: Icon, title, description }, index) => (
-                <motion.article
-                  key={title}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                  className="rounded-xl border border-slate-200/80 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/5"
-                >
-                  <Icon
-                    size={22}
-                    strokeWidth={1.8}
-                    className="text-blue-600"
-                  />
+    {/* Section Header */}
+    <Reveal className="max-w-3xl">
 
-                  <h3 className="mt-4 text-sm font-semibold leading-snug">
-                    {title}
-                  </h3>
+      <SectionLabel>Why Axeiro</SectionLabel>
 
-                  <p className="mt-1.5 text-[13px] leading-5 text-slate-600 sm:text-xs">
-                    {description}
-                  </p>
-                </motion.article>
-              ))}
-            </div>
-          </div>
-        </section>
+      <h2 className="mt-5 text-3xl font-semibold leading-[1.12] tracking-[-0.055em] text-[#111116] sm:text-4xl lg:text-5xl">
+        Built on{" "}
+        <span className={blueGradient}>
+          Strong Principles.
+        </span>
+      </h2>
 
-        {/* CTA */}
-        <section className="relative isolate overflow-hidden bg-[#090713] py-14 text-white lg:py-16">
+    </Reveal>
+
+    {/* Principles Grid */}
+    <div className="mt-9 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-5">
+
+      {principles.map(({ icon: Icon, title, description }, index) => (
+        <motion.article
+          key={title}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: 0.5,
+            delay: index * 0.08,
+          }}
+          className="group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-blue-300/60 hover:shadow-[0_15px_40px_rgba(37,99,235,0.08)] lg:p-7"
+        >
+
+          {/* Background Hover Glow */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_95%_110%,rgba(109,40,217,0.4),transparent_42%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.07),transparent_65%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          />
+
+          {/* Decorative Circle */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full border border-blue-100/70 transition-transform duration-700 group-hover:scale-125"
           />
 
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(145deg,transparent_40%,rgba(124,58,237,0.12)_41%,transparent_42%,transparent_50%,rgba(124,58,237,0.08)_51%,transparent_52%)]"
+            className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full border border-blue-100/50"
           />
 
-          <div
-            className={`${container} relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between`}
-          >
-            <Reveal className="max-w-2xl">
-              <SectionLabel dark>Let&apos;s build together</SectionLabel>
+          {/* Card Header */}
+          <div className="relative flex items-start justify-between">
 
-              <h2 className="mt-4 text-[2rem] font-semibold leading-[1.1] tracking-[-0.055em] sm:text-4xl">
-                Have a product idea or
-                <br className="hidden sm:block" />{" "}
-                <span className="bg-gradient-to-r from-blue-300 to-blue-300 bg-clip-text text-transparent">
-                  a technical challenge?
-                </span>
-              </h2>
+            {/* Icon Container */}
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-linear-to-br from-blue-50 to-[#edf3ff] text-blue-600 transition-all duration-300 group-hover:border-blue-200 group-hover:bg-blue-600 group-hover:text-blue-700">
 
-              <p className="mt-3 text-[15px] leading-7 text-slate-300 sm:text-sm sm:leading-6">
-                We&apos;d love to hear about it. Let&apos;s explore how we can
-                work together.
-              </p>
-            </Reveal>
+              <Icon
+                size={27}
+                strokeWidth={1.65}
+                className="transition-transform duration-300 group-hover:scale-110"
+              />
 
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <Link
-                href="/contact"
-                className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 sm:w-auto"
-              >
-                Talk to Our Team
-                <ArrowRight
-                  size={15}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-
-              <Link
-                href="/engineering"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:border-blue-300 hover:bg-white/5 sm:w-auto"
-              >
-                View Our Approach
-                <ArrowUpRight size={15} />
-              </Link>
             </div>
+
+            {/* Principle Number */}
+            <span className="text-xs font-medium tracking-[0.15em] text-slate-300 transition-colors duration-300 group-hover:text-blue-400">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
           </div>
-        </section>
+
+          {/* Principle Content */}
+          <div className="relative mt-6">
+
+            <h3 className="text-lg font-semibold leading-snug tracking-[-0.035em] text-[#111116] transition-colors duration-300 group-hover:text-blue-700">
+              {title}
+            </h3>
+
+            <p className="mt-3 text-sm leading-6 text-slate-500">
+              {description}
+            </p>
+
+          </div>
+
+          {/* Bottom Accent */}
+          <div className="relative mt-auto pt-7">
+
+            <div className="h-0.5 w-8 rounded-full bg-blue-200 transition-all duration-500 group-hover:w-16 group-hover:bg-blue-600" />
+
+          </div>
+
+        </motion.article>
+      ))}
+
+    </div>
+
+  </div>
+</section>
+
+{/* CTA */}
+<section className="relative isolate overflow-hidden bg-[#090713] py-14 text-white sm:py-16 lg:py-20">
+
+  {/* Background Image */}
+  <div className="pointer-events-none absolute inset-0 -z-20">
+    <Image
+      src="/images/common/cta-bg.png"
+      alt=""
+      fill
+      sizes="100vw"
+      className="object-cover object-center"
+    />
+  </div>
+
+  {/* Horizontal Gradient Overlay */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-[#050914]/95 via-[#050914]/70 to-[#050914]/25"
+  />
+
+  {/* Top and Bottom Fade */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(5,9,20,0.45),transparent_40%,transparent_60%,rgba(5,9,20,0.65))]"
+  />
+
+  {/* Mobile Overlay */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[#050914]/40 md:hidden"
+  />
+
+  {/* CTA Content */}
+  <div
+    className={`${container} relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between lg:gap-12`}
+  >
+    <Reveal className="max-w-2xl">
+
+      <SectionLabel dark>
+        Let&apos;s build together
+      </SectionLabel>
+
+      <h2 className="mt-5 text-[2rem] font-semibold leading-[1.1] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
+        Have a product idea or
+        <br className="hidden sm:block" />{" "}
+
+        <span className="bg-linear-to-r from-blue-500 via-blue-400 to-blue-300 bg-clip-text text-transparent">
+          a technical challenge?
+        </span>
+      </h2>
+
+      <p className="mt-4 max-w-lg text-[15px] leading-7 text-slate-300 sm:text-base">
+        We&apos;d love to hear about it. Let&apos;s explore how we can
+        work together.
+      </p>
+
+    </Reveal>
+
+    {/* CTA Buttons */}
+    <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+
+      <Link
+        href="/contact"
+        className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg border border-blue-400/20 bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_0_25px_rgba(37,99,235,0.25)] sm:w-auto"
+      >
+        Talk to Our Team
+
+        <ArrowRight
+          size={16}
+          className="transition-transform duration-300 group-hover:translate-x-1"
+        />
+      </Link>
+
+      <Link
+        href="/engineering"
+        className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300/50 hover:bg-white/10 sm:w-auto"
+      >
+        View Our Approach
+
+        <ArrowUpRight
+          size={16}
+          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        />
+      </Link>
+
+    </div>
+  </div>
+
+</section>
       </main>
     </MotionConfig>
   );

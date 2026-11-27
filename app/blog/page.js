@@ -42,7 +42,7 @@ const articles = [
     category: "Engineering",
     date: "October 8, 2026",
     readTime: "8 min read",
-    image: "/images/blog/backend-systems.jpg",
+    image: "/images/blog/backend-systems.png",
     featured: true,
     icon: Code2,
   },
@@ -54,7 +54,7 @@ const articles = [
     category: "Cloud & DevOps",
     date: "October 2, 2026",
     readTime: "7 min read",
-    image: "/images/blog/cloud-infrastructure.jpg",
+    image: "/images/blog/cloud-infrastructure.png",
     icon: Cloud,
   },
   {
@@ -65,7 +65,7 @@ const articles = [
     category: "Safety Technology",
     date: "September 25, 2026",
     readTime: "6 min read",
-    image: "/images/blog/edge-ai.jpg",
+    image: "/images/blog/edge-ai.png",
     icon: ShieldCheck,
   },
   {
@@ -76,7 +76,7 @@ const articles = [
     category: "Engineering",
     date: "September 18, 2026",
     readTime: "9 min read",
-    image: "/images/blog/event-driven.jpg",
+    image: "/images/blog/event-driven.png",
     icon: Layers3,
   },
   {
@@ -87,7 +87,7 @@ const articles = [
     category: "AI & Automation",
     date: "September 10, 2026",
     readTime: "6 min read",
-    image: "/images/blog/ai-automation.jpg",
+    image: "/images/blog/ai-automation.png",
     icon: Cpu,
   },
   {
@@ -98,7 +98,7 @@ const articles = [
     category: "Product",
     date: "September 3, 2026",
     readTime: "5 min read",
-    image: "/images/blog/product-engineering.jpg",
+    image: "/images/blog/product-engineering.png",
     icon: Sparkles,
   },
 ];
@@ -291,7 +291,7 @@ export default function BlogPage() {
             >
               <Link
                 href={`/blog/${featuredArticle.slug}`}
-                className="relative block aspect-[5/4] sm:aspect-[16/10] lg:aspect-[5/4]"
+                className="relative block aspect-5/4 sm:aspect-16/10 lg:aspect-5/4"
               >
                 <Image
                   src={featuredArticle.image}
@@ -302,7 +302,7 @@ export default function BlogPage() {
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060810] via-[#060810]/20 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-[#060810] via-[#060810]/20 to-transparent" />
 
                 <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-black/40 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-blue-200 backdrop-blur-md">
                   <Sparkles size={13} />
@@ -347,7 +347,7 @@ export default function BlogPage() {
             <div>
               <SectionLabel dark>Explore the Blog</SectionLabel>
 
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-semibold tracking-tighter sm:text-4xl">
                 Latest{" "}
                 <span className="bg-linear-to-r from-blue-800 to-blue-400 bg-clip-text text-transparent">
                   Articles.
@@ -427,101 +427,143 @@ export default function BlogPage() {
         </div>
       </section>
 
-      {/* NEWSLETTER */}
-      <section className="relative isolate overflow-hidden border-y border-white/10 bg-[#0b0b16]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_50%,rgba(109,40,217,0.25),transparent_45%)]"
-        />
+ {/* NEWSLETTER */}
+<section className="relative isolate overflow-hidden border-y border-white/10 bg-[#050914] text-white">
 
-        <div className="relative mx-auto grid w-full max-w-360 gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[1fr_0.85fr] lg:items-center lg:gap-14 lg:px-12">
-          <div>
-            <SectionLabel dark>Stay in the Loop</SectionLabel>
+  {/* Background Image */}
+  <div className="pointer-events-none absolute inset-0 -z-20">
+    <Image
+      src="/images/common/cta-bg.png"
+      alt=""
+      fill
+      sizes="100vw"
+      className="object-cover object-center"
+    />
+  </div>
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">
-              Ideas Worth{" "}
-              <span className="bg-gradient-to-r from-blue-400 to-blue-400 bg-clip-text text-transparent">
-                Exploring.
-              </span>
-            </h2>
+  {/* Horizontal Gradient Overlay */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-[#050914]/95 via-[#050914]/65 to-[#050914]/30"
+  />
 
-            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-400">
-              Get occasional updates on engineering, product development, and
-              technology from Axeiro.
-            </p>
-          </div>
+  {/* Top and Bottom Fade */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(5,9,20,0.45),transparent_40%,transparent_60%,rgba(5,9,20,0.65))]"
+  />
 
-          <div className="rounded-xl border border-white/10 bg-black/20 p-4 sm:p-5">
-            <form
-              onSubmit={handleNewsletterSubmit}
-              className="flex flex-col gap-3 sm:flex-row"
-            >
-              <label className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-white/15 bg-white/[0.025] px-3">
-                <Mail size={16} className="shrink-0 text-slate-500" />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="Enter your email address"
-                  aria-label="Email address for newsletter"
-                  required
-                  className="min-w-0 flex-1 bg-transparent py-3.5 text-xs text-white outline-none placeholder:text-slate-500"
-                />
-              </label>
+  {/* Subtle Blue Glow */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_50%,rgba(37,99,235,0.12),transparent_50%)]"
+  />
 
-              <button
-                type="submit"
-                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-xs font-semibold text-white transition hover:bg-blue-500"
-              >
-                Subscribe
-                <ArrowRight size={15} />
-              </button>
-            </form>
+  {/* Mobile Overlay */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[#050914]/50 lg:hidden"
+  />
 
-            {newsletterMessage && (
-              <p role="status" className="mt-3 text-xs leading-5 text-blue-300">
-                {newsletterMessage}
-              </p>
-            )}
+  {/* Newsletter Content */}
+  <div className="relative mx-auto grid w-full max-w-360 gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_0.85fr] lg:items-center lg:gap-14 lg:px-12 lg:py-18">
 
-            <p className="mt-3 text-[10px] leading-5 text-slate-500">
-              Occasional updates only. Newsletter delivery must be connected
-              before this form can collect subscriptions.
-            </p>
-          </div>
-        </div>
-      </section>
+    {/* Left Content */}
+    <div>
 
-      {/* CTA */}
-      <section className="relative isolate overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_90%_50%,rgba(109,40,217,0.2),transparent_45%)]"
-        />
+      <SectionLabel dark>
+        Stay in the Loop
+      </SectionLabel>
 
-        <div className="relative mx-auto flex w-full max-w-360 flex-col gap-5 px-5 py-10 sm:px-8 sm:py-12 md:flex-row md:items-center md:justify-between lg:px-12">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-semibold tracking-[-0.04em] sm:text-3xl">
-              Building Something Interesting?
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
-              Have a technical question, an idea, or a challenge worth
-              solving? Let’s start a conversation.
-            </p>
-          </div>
+      <h2 className="mt-5 text-3xl font-semibold leading-[1.1] tracking-tighter sm:text-4xl lg:text-5xl">
+        Ideas Worth{" "}
 
-          <Link
-            href="/contact"
-            className="group inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-blue-500/50 bg-blue-600 px-5 py-3 text-xs font-semibold text-white transition hover:bg-blue-500"
-          >
-            Talk to Axeiro
-            <ArrowRight
-              size={15}
-              className="transition-transform group-hover:translate-x-1"
-            />
-          </Link>
-        </div>
-      </section>
+        <span className="bg-linear-to-r from-blue-500 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
+          Exploring.
+        </span>
+      </h2>
+
+      <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+        Get occasional updates on engineering, product development, and
+        technology from Axeiro.
+      </p>
+
+    </div>
+
+    {/* Newsletter Form */}
+    <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0b1425]/65 p-5 shadow-[0_10px_40px_rgba(0,0,0,0.15)] backdrop-blur-xl sm:p-6">
+
+      {/* Top Highlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-linear-to-r from-transparent via-blue-400/40 to-transparent"
+      />
+
+      <form
+        onSubmit={handleNewsletterSubmit}
+        className="flex flex-col gap-3 sm:flex-row"
+      >
+
+        {/* Email Input */}
+        <label className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-lg border border-white/15 bg-white/4 px-4 transition-all duration-300 focus-within:border-blue-400/60 focus-within:bg-white/6 focus-within:ring-2 focus-within:ring-blue-500/10">
+
+          <Mail
+            size={18}
+            strokeWidth={1.7}
+            className="shrink-0 text-blue-400"
+          />
+
+          <input
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="Enter your email address"
+            aria-label="Email address for newsletter"
+            autoComplete="email"
+            required
+            className="min-w-0 flex-1 bg-transparent py-3.5 text-sm text-white outline-none placeholder:text-slate-400"
+          />
+
+        </label>
+
+        {/* Subscribe Button */}
+        <button
+          type="submit"
+          className="group inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-3 rounded-lg border border-blue-400/20 bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-blue-500 hover:shadow-[0_0_25px_rgba(37,99,235,0.25)]"
+        >
+          Subscribe
+
+          <ArrowRight
+            size={16}
+            strokeWidth={1.8}
+            className="transition-transform duration-300 group-hover:translate-x-1"
+          />
+
+        </button>
+
+      </form>
+
+      {/* Newsletter Status */}
+      {newsletterMessage && (
+        <p
+          role="status"
+          className="mt-4 rounded-lg border border-blue-400/15 bg-blue-500/10 px-3 py-2.5 text-xs leading-5 text-blue-300"
+        >
+          {newsletterMessage}
+        </p>
+      )}
+
+      {/* Newsletter Note */}
+      <p className="mt-4 text-[11px] leading-5 text-slate-400">
+        Occasional updates only. Newsletter delivery must be connected
+        before this form can collect subscriptions.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
     </main>
   );
 }

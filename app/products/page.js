@@ -33,7 +33,7 @@ const products = [
     status: "In Development",
     tone: "blue",
     icon: Cloud,
-    image: "/images/products/axeiro-cloud.png",
+    image: "/images/products/cloud.png",
     href: "/products/cloud",
     capabilities: [
       "Application deployment",
@@ -105,7 +105,7 @@ const products = [
     status: "Concept",
     tone: "blue",
     icon: Box,
-    image: "/images/products/axeiro-forge.png",
+    image: "/images/products/forge.png",
     href: "/products/forge",
     capabilities: [
       "Developer workflows",
@@ -140,24 +140,38 @@ const ecosystem = [
 
 const statusStyles = {
   blue: {
-    badge: "border-blue-200 bg-blue-50 text-blue-700",
-    icon: "bg-blue-50 text-blue-600",
-    glow: "from-blue-500/10",
+    icon: "border-blue-400/15 bg-blue-500/10 text-blue-400",
+    badge: "border-blue-400/20 bg-blue-500/10 text-blue-400",
+    glow: "from-blue-500/15",
+    dot: "bg-blue-400",
   },
+
+  violet: {
+    icon: "border-violet-400/15 bg-violet-500/10 text-violet-400",
+    badge: "border-violet-400/20 bg-violet-500/10 text-violet-400",
+    glow: "from-violet-500/15",
+    dot: "bg-violet-400",
+  },
+
   emerald: {
-    badge: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    icon: "bg-emerald-50 text-emerald-600",
-    glow: "from-emerald-500/10",
+    icon: "border-emerald-400/15 bg-emerald-500/10 text-emerald-400",
+    badge: "border-emerald-400/20 bg-emerald-500/10 text-emerald-400",
+    glow: "from-emerald-500/15",
+    dot: "bg-emerald-400",
   },
+
   amber: {
-    badge: "border-amber-200 bg-amber-50 text-amber-700",
-    icon: "bg-amber-50 text-amber-600",
-    glow: "from-amber-500/10",
+    icon: "border-amber-400/15 bg-amber-500/10 text-amber-400",
+    badge: "border-amber-400/20 bg-amber-500/10 text-amber-400",
+    glow: "from-amber-500/15",
+    dot: "bg-amber-400",
   },
-  rose: {
-    badge: "border-rose-200 bg-rose-50 text-rose-700",
-    icon: "bg-rose-50 text-rose-600",
-    glow: "from-rose-500/10",
+
+  coral: {
+    icon: "border-orange-400/15 bg-orange-500/10 text-orange-400",
+    badge: "border-orange-400/20 bg-orange-500/10 text-orange-400",
+    glow: "from-orange-500/15",
+    dot: "bg-orange-400",
   },
 };
 
@@ -174,7 +188,7 @@ const reveal = {
 };
 
 const gradientText =
-  "bg-gradient-to-r from-blue-800 via-blue-600 to-blue-300 bg-clip-text text-transparent";
+  "bg-linear-to-r from-blue-800 via-blue-500 to-cyan-400 bg-clip-text text-transparent";
 
 function Reveal({ children, className = "" }) {
   return (
@@ -190,7 +204,7 @@ function Reveal({ children, className = "" }) {
   );
 }
 
-function ProductCard({ product, index }) {
+function ProductCard({ product, index = 0 }) {
   const Icon = product.icon;
   const style = statusStyles[product.tone] ?? statusStyles.blue;
 
@@ -204,78 +218,158 @@ function ProductCard({ product, index }) {
         delay: index * 0.06,
       }}
       whileHover={{ y: -5 }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-colors duration-300 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/[0.06]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#252235] bg-[#08080c] transition-colors duration-300 hover:border-violet-500/40 hover:shadow-[0_12px_50px_rgba(99,54,245,0.08)]"
     >
-      <div className="relative flex min-h-45 items-center justify-center overflow-hidden bg-[#f5f3fa] p-5 sm:min-h-70">
+
+      {/* Product Visual */}
+      <div className="relative isolate aspect-[1.4/1] w-full shrink-0 overflow-hidden">
+
+        {/* Background Gradient */}
         <div
           aria-hidden="true"
-          className={`absolute inset-0 bg-linear-to-br ${style.glow} via-transparent to-transparent opacity-80`}
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#1b1535_0%,#10101c_55%,#08080c_100%)]"
         />
 
-        <span className="absolute left-4 top-4 text-[10px] font-semibold tracking-[0.16em] text-slate-400">
+        {/* Product Specific Glow */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 bg-linear-to-br ${style.glow} via-transparent to-transparent`}
+        />
+
+        {/* Product Icon */}
+        {Icon && (
+          <span
+            className={`absolute left-5 top-5 z-30 flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md ${style.icon}`}
+          >
+            <Icon
+              size={20}
+              strokeWidth={1.7}
+              aria-hidden="true"
+            />
+          </span>
+        )}
+
+        {/* Product Number */}
+        <span className="absolute right-5 top-6 z-30 text-[10px] font-medium tracking-[0.16em] text-slate-500">
           AXEIRO / {product.number}
         </span>
 
-        <Image
-          src={product.image}
-          alt={`${product.name} product visual`}
-          width={560}
-          height={350}
-          sizes="(max-width: 639px) 90vw, (max-width: 1023px) 44vw, (max-width: 1279px) 29vw, 22vw"
-          className="relative z-10 h-32 w-full rounded-xl  shadow-sm transition-transform duration-700 group-hover:scale-[1.04] sm:h-66"
+        {/* Decorative Outer Circle */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-violet-400/10"
         />
 
-        <span
-          className={`absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-xl border border-white/80 shadow-sm z-30 ${style.icon}`}
+        {/* Decorative Inner Circle */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[52%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-violet-400/10"
+        />
+
+        {/* Product Image */}
+        <Link
+          href={product.href}
+          aria-label={`Explore ${product.name}`}
+          className="absolute inset-0 z-10 block"
         >
-          <Icon size={20} strokeWidth={1.7} />
-        </span>
+          <Image
+            src={product.image}
+            alt={`${product.name} product visual`}
+            fill
+            sizes="(max-width: 639px) 90vw, (max-width: 1279px) 45vw, 33vw"
+            className="object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+          />
+        </Link>
+
+        {/* Bottom Image Fade */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[30%] bg-linear-to-t from-[#08080c] via-[#08080c]/40 to-transparent"
+        />
+
       </div>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <p className="text-[9px] font-semibold tracking-[0.15em] text-blue-600 sm:text-[10px]">
+      {/* Product Content */}
+      <div className="relative z-20 flex flex-1 flex-col px-5 pb-5 sm:px-6 sm:pb-6">
+
+        {/* Product Category */}
+        <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#a078ff]">
           {product.category}
         </p>
 
-        <h3 className="mt-3 text-xl font-semibold tracking-[-0.04em] text-[#17171c] sm:text-2xl">
-          {product.name}
-        </h3>
+        {/* Product Name */}
+        <Link
+          href={product.href}
+          className="mt-3 w-fit"
+        >
+          <h3 className="text-xl font-semibold tracking-[-0.04em] text-white transition-colors duration-300 group-hover:text-violet-300 sm:text-2xl">
+            {product.name}
+          </h3>
+        </Link>
 
-        <p className="mt-2 text-sm font-medium leading-6 text-slate-700">
+        {/* Product Tagline */}
+        <p className="mt-2 text-sm font-medium leading-6 text-[#dedee5]">
           {product.tagline}
         </p>
 
-        <p className="mt-3 text-xs leading-6 text-slate-500 sm:text-sm">
+        {/* Product Description */}
+        <p className="mt-3 text-[13px] leading-[1.8] text-[#a1a1aa] sm:text-sm">
           {product.description}
         </p>
 
-        <ul className="mt-5 space-y-2 border-t border-slate-100 pt-4">
-          {product.capabilities.map((capability) => (
-            <li
-              key={capability}
-              className="flex items-start gap-2 text-xs leading-5 text-slate-600"
-            >
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
-              {capability}
-            </li>
-          ))}
-        </ul>
+        {/* Product Capabilities */}
+        <div className="mt-5 border-t border-white/[0.07] pt-5">
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-          <span
-            className={`inline-flex items-center rounded-full border px-3 py-1.5 text-[10px] font-medium ${style.badge}`}
-          >
-            {product.status}
-          </span>
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+            Key Capabilities
+          </p>
 
-          <Link
-            href={product.href}
-            aria-label={`Explore ${product.name}`}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition duration-300 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
-          >
-            <ArrowUpRight size={17} />
-          </Link>
+          <ul className="space-y-2.5">
+            {product.capabilities.map((capability) => (
+              <li
+                key={capability}
+                className="flex items-start gap-2.5 text-xs leading-5 text-[#b4b4bf]"
+              >
+                <span
+                  className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${style.dot}`}
+                />
+
+                {capability}
+              </li>
+            ))}
+          </ul>
+
         </div>
+
+        {/* Card Footer */}
+        <div className="mt-auto pt-6">
+          <div className="flex items-center justify-between gap-3 border-t border-white/[0.07] pt-5">
+
+            {/* Product Status */}
+            <span
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-medium tracking-wide ${style.badge}`}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-current" />
+
+              {product.status}
+            </span>
+
+            {/* Explore Product */}
+            <Link
+              href={product.href}
+              aria-label={`Explore ${product.name}`}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#39334d] bg-[#14121f] text-white transition-all duration-300 hover:border-violet-500 hover:bg-[#6336f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
+            >
+              <ArrowRight
+                size={17}
+                strokeWidth={1.8}
+                className="transition-transform duration-300 group-hover:translate-x-0.5"
+              />
+            </Link>
+
+          </div>
+        </div>
+
       </div>
     </motion.article>
   );
@@ -285,156 +379,193 @@ export default function ProductsPage() {
   return (
     <main className="overflow-hidden bg-[#fcfbfa] text-[#111116]">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden border-b border-slate-200/70">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_35%,rgba(124,58,237,0.12),transparent_42%),linear-gradient(120deg,#fff_0%,#fcfbff_58%,#f8f6ff_100%)]"
-        />
+<section className="relative isolate overflow-hidden border-b border-slate-200/70 bg-white">
 
-        <div
-          aria-hidden="true"
-          className="absolute -right-32 top-8 h-80 w-80 rounded-full border border-blue-200/40 sm:h-[440px] sm:w-[440px]"
-        />
+  {/* Background */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_45%,rgba(124,58,237,0.08),transparent_45%),linear-gradient(120deg,#ffffff_0%,#ffffff_45%,#f8f6ff_100%)]"
+  />
 
-        <div
-          aria-hidden="true"
-          className="absolute -right-20 top-20 h-64 w-64 rounded-full border border-blue-200/30 sm:h-[340px] sm:w-[340px]"
-        />
+  <div className="relative mx-auto grid w-full max-w-360 grid-cols-1 items-center gap-8 px-5 py-14 sm:px-8 sm:py-16 lg:min-h-[620px] lg:grid-cols-[1fr_1fr] lg:gap-0 lg:px-12 lg:py-16">
 
-        <div className="relative mx-auto grid w-full max-w-360 gap-8 px-5 pb-14 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_0.7fr] lg:items-center lg:gap-12 lg:px-12 lg:py-24">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={reveal}
-            className="relative z-10 max-w-3xl"
-          >
-            <SectionLabel>Explore the Axeiro ecosystem</SectionLabel>
+    {/* Left Content */}
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      variants={reveal}
+      className="relative z-20 max-w-3xl"
+    >
+      <SectionLabel>
+        Explore the Axeiro ecosystem
+      </SectionLabel>
 
-            <h1 className="mt-6 text-[clamp(2.8rem,6vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.065em]">
-              Five Products.
-              <br />
-              One <span className={gradientText}>Bigger Vision.</span>
-            </h1>
+      <h1 className="mt-6 text-[clamp(2.8rem,5vw,5rem)] font-semibold leading-[1.06] tracking-[-0.065em] text-[#111116]">
+        Five Products.
+        <br />
+        One{" "}
+        <span className={gradientText}>
+          Bigger Vision.
+        </span>
+      </h1>
 
-            <p className="mt-6 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
-              We are building technology across cloud infrastructure, smart
-              safety, commerce, trading systems, and developer tools. Each
-              product addresses a different challenge, connected by one
-              ambition: practical technology that creates real-world value.
-            </p>
+      <p className="mt-6 max-w-xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
+        We are building technology across cloud infrastructure, smart
+        safety, commerce, trading systems, and developer tools. Each
+        product addresses a different challenge, connected by one
+        ambition: practical technology that creates real-world value.
+      </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="#our-products"
-                className="group inline-flex min-h-11 items-center gap-3 rounded-lg bg-[#111116] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-700"
-              >
-                Explore Our Products
-                <ArrowRight
-                  size={15}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
+      {/* CTA Buttons */}
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link
+          href="#our-products"
+          className="group inline-flex min-h-11 items-center gap-3 rounded-lg bg-[#111116] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6336f5]"
+        >
+          Explore Our Products
 
-              <Link
-                href="/contact"
-                className="inline-flex min-h-11 items-center rounded-lg border border-slate-200 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
-              >
-                Partner With Us
-              </Link>
-            </div>
+          <ArrowRight
+            size={15}
+            className="transition-transform duration-300 group-hover:translate-x-1"
+          />
+        </Link>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-slate-200/80 pt-5 text-xs text-slate-500">
-              <span className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-blue-500" />
-                Cloud & Platform
-              </span>
-              <span className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                Smart Safety
-              </span>
-              <span className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-amber-500" />
-                Commerce & Industry
-              </span>
-            </div>
-          </motion.div>
+        <Link
+          href="/contact"
+          className="inline-flex min-h-11 items-center rounded-lg border border-slate-200 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 transition-all duration-300 hover:border-violet-300 hover:text-[#6336f5]"
+        >
+          Partner With Us
+        </Link>
+      </div>
 
-          {/* Ecosystem visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="relative mx-auto w-full max-w-[560px] lg:max-w-none"
-          >
-            <div
-              aria-hidden="true"
-              className="absolute inset-[10%] rounded-full bg-blue-400/20 blur-3xl"
-            />
+      
+      {/* Product Categories */}
+      <div className="mt-9 flex max-w-xl flex-wrap items-center gap-x-6 gap-y-3 border-t border-slate-200/80 pt-5 text-xs text-slate-500">
+        <span className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-blue-500" />
+          Cloud & Platform
+        </span>
 
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/60 p-3 shadow-2xl shadow-blue-950/[0.07] backdrop-blur-sm sm:p-5">
-              <Image
-                // src="/images/axeiro-ecosystem.png"
-                src="/images/products/product-hero.png"
-                alt="Axeiro's connected product ecosystem"
-                width={900}
-                height={850}
-                priority
-                sizes="(max-width: 1023px) 90vw, 42vw"
-                className="relative h-auto w-full"
-              />
+        <span className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          Smart Safety
+        </span>
 
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl border border-white/80 bg-white/90 p-3 shadow-lg backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-4">
-                <div>
-                  <p className="text-[10px] font-semibold tracking-[0.13em] text-blue-600">
-                    THE AXEIRO ECOSYSTEM
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-slate-800 sm:text-sm">
-                    Different products. Shared ambition.
-                  </p>
-                </div>
+        <span className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-amber-500" />
+          Commerce & Industry
+        </span>
+      </div>
+    </motion.div>
 
-                <Sparkles
-                  size={20}
-                  className="shrink-0 text-blue-600"
-                />
-              </div>
-            </div>
-          </motion.div>
+    {/* Right Side — Ecosystem Visual */}
+    <motion.div
+      initial={{ opacity: 0, x: 25, scale: 0.98 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{
+        duration: 0.8,
+        delay: 0.15,
+        ease: "easeOut",
+      }}
+      className="relative flex h-full w-full items-center justify-center lg:justify-end"
+    >
+      
+      {/* Subtle background glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-[15%] rounded-full bg-violet-400/10 blur-[100px]"
+      />
+
+      {/* Image Container */}
+<div className="relative h-85 w-full sm:h-120 lg:h-135 xl:h-150">
+
+  {/* Outer Circle */}
+  <div
+    aria-hidden="true"
+    className="absolute lg:left-1/2 top-0 lg:top-1/3 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-200/40 sm:h-110 sm:w-110"
+  />
+
+  {/* Inner Circle */}
+  <div
+    aria-hidden="true"
+    className="absolute lg:left-1/2 top-0 lg:top-1/3 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-200/30 sm:h-85 sm:w-85"
+  />
+
+  {/* Product Image */}
+  <Image
+    src="/images/common/product.png"
+    alt="Axeiro's connected product ecosystem"
+    fill
+    priority
+    sizes="(max-width: 1023px) 95vw, 50vw"
+    className="object-contain object-center lg:object-top"
+  />
+
+</div>
+    </motion.div>
+
+  </div>
+</section>
+
+{/* PRODUCTS OVERVIEW */}
+<section
+  id="our-products"
+  className="relative isolate scroll-mt-24 overflow-hidden bg-black py-14 sm:py-16 lg:py-20"
+>
+  {/* Background Glow */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(99,54,245,0.07),transparent_50%)]"
+  />
+
+  <div className="relative mx-auto w-full max-w-360 px-5 sm:px-8 lg:px-12">
+
+    {/* Section Header */}
+    <Reveal className="mb-9 grid grid-cols-1 gap-5 lg:mb-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+
+      {/* Left Content */}
+      <div>
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/5 bg-[#17171f] px-3 py-1.5">
+          <span className="h-2 w-2 rounded-full bg-violet-500 shadow-[0_0_12px_#8b5cf6]" />
+
+          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-300">
+            Our Products
+          </span>
         </div>
-      </section>
 
-      {/* PRODUCTS OVERVIEW */}
-      <section
-        id="our-products"
-        className="scroll-mt-24 py-14 sm:py-16 lg:py-20"
-      >
-        <div className="mx-auto w-full max-w-360 px-5 sm:px-8 lg:px-12">
-          <Reveal className="max-w-3xl">
-            <SectionLabel>Our products</SectionLabel>
+        <h2 className="mt-5 text-3xl font-semibold leading-[1.15] tracking-[-0.055em] text-white sm:text-4xl lg:text-5xl">
+          Built for Different Challenges.
+          <br className="hidden sm:block" />
 
-            <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-[-0.055em] sm:text-4xl lg:text-5xl">
-              Built for Different Challenges.
-              <br className="hidden sm:block" />
-              <span className={gradientText}>Connected by Vision.</span>
-            </h2>
+          <span className="text-[#8b36ff]">
+            Connected by Vision.
+          </span>
+        </h2>
+      </div>
 
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
-              Explore the product lines we are developing. Each has its own
-              focus, roadmap, and dedicated product experience.
-            </p>
-          </Reveal>
+      {/* Right Content */}
+      <div className="lg:pb-1">
+        <p className="max-w-xl text-sm leading-7 text-[#a1a1aa] sm:text-base">
+          Explore the product lines we are developing. Each has its own
+          focus, roadmap, and dedicated product experience.
+        </p>
+      </div>
 
-          <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {products.map((product, index) => (
-              <ProductCard
-                key={product.name}
-                product={product}
-                index={index}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+    </Reveal>
+
+    {/* Product Grid */}
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      {products.map((product, index) => (
+        <ProductCard
+          key={product.name}
+          product={product}
+          index={index}
+        />
+      ))}
+    </div>
+
+  </div>
+</section>
 
       {/* SHARED ECOSYSTEM */}
       <section className="border-y border-slate-200/10 bg-[#090910] py-14 text-white sm:py-16 lg:py-20">

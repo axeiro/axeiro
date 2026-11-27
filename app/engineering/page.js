@@ -321,153 +321,220 @@ function TechnologyCard({ group }) {
 export default function EngineeringPage() {
   return (
     <main className="overflow-hidden bg-[#fcfbfa] text-[#111116]">
-      {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#070811] text-white">
+{/* HERO */}
+<section className="relative isolate overflow-hidden bg-black text-white">
+
+  {/* Background Glow */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_40%,rgba(99,54,245,0.12),transparent_50%)]"
+  />
+
+  <div className="relative mx-auto w-full max-w-360 px-5 pb-8 pt-12 sm:px-8 sm:pb-10 sm:pt-16 lg:px-12 lg:pt-16">
+
+    {/* Hero Main Content */}
+    <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-4">
+
+      {/* Left Content */}
+      <Reveal className="relative z-20 max-w-2xl">
+
+        <SectionLabel dark>
+          Engineering
+        </SectionLabel>
+
+        <h1 className="mt-6 text-[clamp(2.8rem,5vw,5rem)] font-semibold leading-[1.06] tracking-[-0.065em] text-white">
+          From Ideas to
+          <br />
+          Real-
+          <span className="bg-linear-to-r from-blue-800 via-blue-500 to-cyan-400 bg-clip-text text-transparent">
+            World Systems.
+          </span>
+        </h1>
+
+        <p className="mt-6 max-w-xl text-sm leading-7 text-[#a1a1aa] sm:text-base sm:leading-8">
+          We partner with startups, businesses and organisations to
+          design, build and scale software products, cloud
+          infrastructure and AI-powered systems.
+        </p>
+
+        {/* CTA Buttons */}
+        <div className="mt-8 flex flex-wrap gap-3">
+
+          <Link
+            href="/contact"
+            className="group inline-flex min-h-11 items-center gap-3 rounded-lg bg-[#6336f5] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#7548ff]"
+          >
+            Start a Project
+
+            <ArrowRight
+              size={15}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </Link>
+
+          <Link
+            href="/contact"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-violet-400/50 hover:bg-white/[0.06]"
+          >
+            Talk to Our Team
+          </Link>
+
+        </div>
+      </Reveal>
+
+      {/* Right Side — Engineering Visual */}
+      <motion.div
+        initial={{ opacity: 0, x: 25, scale: 0.98 }}
+        animate={{ opacity: 1, x: 0, scale: 1 }}
+        transition={{
+          duration: 0.8,
+          delay: 0.15,
+          ease: "easeOut",
+        }}
+        className="relative isolate mx-auto w-full lg:max-w-none"
+      >
+
+        {/* Background Glow */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_40%,rgba(100,65,220,0.18),transparent_45%)]"
+          className="pointer-events-none absolute inset-[15%] rounded-full bg-violet-600/10 blur-[100px]"
         />
 
-        <div className="relative mx-auto w-full max-w-360 px-5 pb-7 pt-10 sm:px-8 sm:pb-9 sm:pt-14 lg:px-12 lg:pt-14">
-          <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-8">
-            <Reveal className="relative z-10 max-w-xl">
-              <SectionLabel dark>Engineering</SectionLabel>
+        {/* Image Container */}
+        <div className="relative h-85 w-full overflow-hidden sm:h-110 lg:h-125 xl:h-140">
 
-              <h1 className="mt-5 text-[clamp(2.45rem,5vw,4.7rem)] font-semibold leading-[1.02] tracking-[-0.065em]">
-                From Ideas to
-                <br />
-                Real-<span className="bg-linear-to-r from-blue-800 to-blue-500 bg-clip-text text-transparent">World Systems.</span>
-              </h1>
+          {/* Engineering Image */}
+          <Image
+            src="/images/engineering/engineering-hero.png"
+            alt="Software engineer working across development screens"
+            fill
+            priority
+            sizes="100vw"
+            className="z-10 object- object-center"
+          />
 
-              <p className="mt-5 max-w-122.5 text-sm leading-6 text-slate-300 sm:text-base sm:leading-7">
-                We partner with startups, businesses and organisations to
-                design, build and scale software products, cloud
-                infrastructure and AI-powered systems.
-              </p>
+          {/* Left Fade */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-20 hidden w-[18%] bg-linear-to-r from-black via-black/40 to-transparent lg:block"
+          />
 
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href="/contact"
-                  className="group inline-flex min-h-11 items-center gap-2 rounded-lg bg-blue-800 px-5 py-3 text-xs font-semibold text-white transition hover:bg-blue-700 sm:text-sm"
-                >
-                  Start a Project
-                  <ArrowRight
-                    size={15}
-                    className="transition-transform group-hover:translate-x-1"
-                  />
-                </Link>
+          {/* Bottom Fade */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[35%] bg-linear-to-t from-black via-black/60 to-transparent"
+          />
 
-                <Link
-                  href="/contact"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-xs font-semibold text-white transition hover:border-blue-400 hover:bg-white/5 sm:text-sm"
-                >
-                  Talk to Our Team
-                </Link>
-              </div>
-            </Reveal>
-
-            {/* Hero workflow visual */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.65 }}
-              className="relative mx-auto w-full max-w-190 lg:max-w-none"
-            >
-              <div className="relative aspect-5/3 overflow-hidden rounded-2xl border border-white/10 bg-[#11101c] sm:aspect-video">
-                <Image
-                  src="/images/engineering/engineering-hero.jpg"
-                  alt="Software engineer working across development screens"
-                  fill
-                  priority
-                  sizes="(max-width: 1023px) 90vw, 58vw"
-                  className="object-cover object-center opacity-75"
-                />
-
-                <div className="absolute inset-0 bg-linear-to-r from-[#090811]/65 via-[#090811]/15 to-[#090811]/45" />
-
-                <div className="absolute inset-0 bg-linear-to-t from-[#090811]/75 via-transparent to-transparent" />
-
-                {/* Workflow cards */}
-                <div className="absolute inset-x-3 top-4 grid grid-cols-4 gap-1.5 sm:inset-x-5 sm:top-5 sm:gap-2">
-                  {[
-                    { icon: Lightbulb, title: "Idea" },
-                    { icon: Layers3, title: "Design" },
-                    { icon: Code2, title: "Build" },
-                    { icon: Cloud, title: "Deploy" },
-                  ].map(({ icon: Icon, title }, index) => (
-                    <div
-                      key={title}
-                      className={`relative flex min-h-16.25 flex-col items-center justify-center gap-1.5 rounded-lg border p-2 backdrop-blur-md sm:min-h-20 sm:gap-2 border-blue-800/50 bg-blue-800/20 `}
-                    >
-                      <Icon
-                        size={19}
-                        className="text-blue-300 sm:h-5 sm:w-5"
-                      />
-
-                      <span className="text-[9px] font-medium text-white sm:text-[11px]">
-                        {title}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="absolute bottom-4 left-4 max-w-67.5 sm:bottom-5 sm:left-5">
-                  <p className="text-[9px] font-medium tracking-[0.18em] text-blue-300 sm:text-[10px]">
-                    IDEATE · ENGINEER · DELIVER
-                  </p>
-
-                  <p className="mt-2 text-lg font-semibold tracking-tight text-white sm:text-2xl">
-                    Engineering built around your goals.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Value strip */}
-          <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-white/40 pt-5 sm:grid-cols-4 sm:gap-5 lg:mt-8">
+          {/* Workflow Cards */}
+          <div className="absolute inset-x-2 top-4 z-30 grid grid-cols-4 gap-2 sm:inset-x-6 sm:top-6 sm:gap-3">
             {[
-              {
-                icon: Cuboid,
-                title: "Product Mindset",
-                description: "Not just coding",
-              },
-              {
-                icon: Workflow,
-                title: "Scalable Architecture",
-                description: "Built for growth",
-              },
-              {
-                icon: Cloud,
-                title: "Modern Technology",
-                description: "Cloud, AI and more",
-              },
-              {
-                icon: ShieldCheck,
-                title: "End-to-End Support",
-                description: "From idea to deployment",
-              },
-            ].map(({ icon: Icon, title, description }) => (
-              <div key={title} className="flex items-start gap-2.5">
+              { icon: Lightbulb, title: "Idea" },
+              { icon: Layers3, title: "Design" },
+              { icon: Code2, title: "Build" },
+              { icon: Cloud, title: "Deploy" },
+            ].map(({ icon: Icon, title }, index) => (
+              <motion.div
+                key={title}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  delay: 0.3 + index * 0.1,
+                }}
+                className="relative flex min-h-16 flex-col items-center justify-center gap-2 rounded-xl border border-violet-400/15 bg-[#151020]/70 p-2 backdrop-blur-xl transition-colors duration-300 hover:border-violet-400/40 sm:min-h-20"
+              >
                 <Icon
-                  size={22}
+                  size={20}
                   strokeWidth={1.7}
-                  className="shrink-0 text-blue-400"
+                  className="text-[#a78bfa]"
                 />
 
-                <div>
-                  <p className="text-[10px] font-semibold text-white sm:text-xs">
-                    {title}
-                  </p>
-                  <p className="mt-1 text-[10px] text-slate-400 sm:text-[11px]">
-                    {description}
-                  </p>
-                </div>
-              </div>
+                <span className="text-[10px] font-medium text-slate-200 sm:text-xs">
+                  {title}
+                </span>
+              </motion.div>
             ))}
           </div>
+
+          {/* Visual Caption */}
+          <div className="absolute inset-x-5 bottom-5 z-30 sm:inset-x-7 sm:bottom-7">
+
+            <p className="text-[10px] font-medium tracking-[0.18em] text-violet-400">
+              IDEATE · ENGINEER · DELIVER
+            </p>
+
+            <p className="mt-2 max-w-sm text-lg font-semibold leading-tight tracking-[-0.035em] text-white sm:text-2xl">
+              Engineering built around your goals.
+            </p>
+
+          </div>
         </div>
-      </section>
+      </motion.div>
+    </div>
+
+    {/* Value Strip */}
+    <div className="relative mt-8 grid grid-cols-2 gap-x-5 gap-y-6 border-t border-white/40 pt-6 sm:grid-cols-4 lg:mt-10 lg:gap-6 lg:pt-8">
+
+      {[
+        {
+          icon: Cuboid,
+          title: "Product Mindset",
+          description: "Not just coding",
+        },
+        {
+          icon: Workflow,
+          title: "Scalable Architecture",
+          description: "Built for growth",
+        },
+        {
+          icon: Cloud,
+          title: "Modern Technology",
+          description: "Cloud, AI and more",
+        },
+        {
+          icon: ShieldCheck,
+          title: "End-to-End Support",
+          description: "From idea to deployment",
+        },
+      ].map(({ icon: Icon, title, description }, index) => (
+        <motion.div
+          key={title}
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: 0.4,
+            delay: index * 0.08,
+          }}
+          className="group flex items-center gap-3"
+        >
+
+          {/* Feature Icon */}
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/10 bg-violet-500/[0.07] transition-colors duration-300 group-hover:border-violet-400/30 group-hover:bg-violet-500/15">
+            <Icon
+              size={21}
+              strokeWidth={1.7}
+              className="text-[#a78bfa]"
+            />
+          </div>
+
+          {/* Feature Content */}
+          <div>
+            <p className="text-xs font-semibold text-white sm:text-sm">
+              {title}
+            </p>
+
+            <p className="mt-1 text-[10px] leading-5 text-[#a1a1aa] sm:text-xs">
+              {description}
+            </p>
+          </div>
+
+        </motion.div>
+      ))}
+
+    </div>
+  </div>
+</section>
 
       {/* SERVICES */}
       <section className="py-12 sm:py-16 lg:py-20">
@@ -512,87 +579,168 @@ export default function EngineeringPage() {
       </section>
 
       {/* PROCESS */}
-      <section className="relative isolate overflow-hidden bg-[#080910] py-12 text-white sm:py-16 lg:py-20">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(109,40,217,0.17),transparent_48%)]"
+{/* ENGINEERING PROCESS */}
+<section className="relative isolate overflow-hidden bg-[#05060c] py-14 text-white sm:py-18 lg:py-22">
+
+  {/* Background Glow */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgba(37,99,235,0.10),transparent_60%)]"
+  />
+
+  {/* Subtle Grid Background */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_center,black,transparent_80%)]"
+  />
+
+  <div className="relative mx-auto w-full max-w-360 px-5 sm:px-8 lg:px-12">
+
+    {/* Section Header */}
+    <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+
+      <div className="max-w-3xl">
+
+        <SectionLabel dark>
+          Our engineering process
+        </SectionLabel>
+
+        <h2 className="mt-5 text-3xl font-semibold leading-[1.12] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
+          A Clear and Collaborative
+          <br className="hidden sm:block" />
+
+          <span className="bg-linear-to-r from-blue-800 via-blue-500 to-blue-300 bg-clip-text text-transparent">
+            Way of Working
+          </span>
+        </h2>
+
+        <p className="mt-4 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
+          We follow a structured yet flexible process to ensure
+          transparency, quality and fast delivery.
+        </p>
+
+      </div>
+
+      {/* CTA */}
+      <Link
+        href="/contact"
+        className="group inline-flex min-h-11 w-fit shrink-0 items-center gap-3 rounded-lg border border-white/15 bg-white/[0.03] px-5 py-3 text-xs font-semibold text-white transition-all duration-300 hover:border-blue-500/50 hover:bg-blue-500/10 sm:text-sm"
+      >
+        Let's Discuss a Project
+
+        <ArrowRight
+          size={16}
+          strokeWidth={1.7}
+          className="transition-transform duration-300 group-hover:translate-x-1"
         />
+      </Link>
 
-        <div className="relative mx-auto w-full max-w-360 px-5 sm:px-8 lg:px-12">
-          <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <SectionLabel dark>Our engineering process</SectionLabel>
+    </Reveal>
 
-              <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl">
-                A Clear and Collaborative
-                <br className="hidden sm:block" /> Way of Working
-              </h2>
+    {/* Engineering Process */}
+    <div className="relative mt-10 sm:mt-12 lg:mt-16">
 
-              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
-                We follow a structured yet flexible process to ensure
-                transparency, quality and fast delivery.
-              </p>
-            </div>
+      {/* Desktop Connecting Line */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[10%] right-[10%] top-10 hidden h-px bg-linear-to-r from-blue-900 via-blue-500/60 to-blue-900 lg:block"
+      />
 
-            <Link
-              href="/contact"
-              className="group inline-flex min-h-10 w-fit shrink-0 items-center gap-2 rounded-lg border border-white/20 px-4 py-2.5 text-xs font-semibold transition hover:border-blue-400 hover:bg-white/5"
+      <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-5 lg:gap-5">
+
+        {process.map((step, index) => {
+          const Icon = step.icon;
+
+          return (
+            <motion.article
+              key={step.number}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.09,
+              }}
+              className="group relative flex flex-col"
             >
-              Let's Discuss a Project
-              <ArrowRight
-                size={14}
-                className="transition-transform group-hover:translate-x-1"
-              />
-            </Link>
-          </Reveal>
 
-          <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-5 lg:gap-4">
-            {process.map((step, index) => {
-              const Icon = step.icon;
+              {/* Step Icon */}
+              <div className="relative z-10 flex items-center gap-4 lg:justify-center">
 
-              return (
-                <motion.article
-                  key={step.number}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.4, delay: index * 0.06 }}
-                  className="relative flex gap-3 sm:flex-col sm:gap-3"
-                >
-                  <div className="flex shrink-0 flex-col items-center sm:items-start">
-                    <Icon
-                      size={26}
-                      strokeWidth={1.6}
-                      className="text-blue-500"
-                    />
+                <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-blue-500/20 bg-[#0b1020] shadow-[0_0_25px_rgba(37,99,235,0.08)] transition-all duration-500 group-hover:-translate-y-1 group-hover:border-blue-400/50 group-hover:shadow-[0_0_35px_rgba(37,99,235,0.20)]">
 
-                    <span className="mt-2 text-[10px] font-semibold tracking-widest text-blue-400">
-                      {step.number}
-                    </span>
-                  </div>
+                  {/* Icon Glow */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-2 rounded-xl bg-blue-500/10 opacity-60 blur-xl transition-opacity duration-300 group-hover:opacity-100"
+                  />
 
-                  <div>
-                    <h3 className="text-sm font-semibold text-white">
-                      {step.title}
-                    </h3>
+                  <Icon
+                    size={32}
+                    strokeWidth={1.5}
+                    className="relative text-blue-400 transition-colors duration-300 group-hover:text-blue-300"
+                  />
 
-                    <p className="mt-1.5 max-w-[220px] text-xs leading-5 text-slate-400">
-                      {step.description}
-                    </p>
-                  </div>
+                  {/* Step Number */}
+                  <span className="absolute -right-2 -top-2 flex h-7 min-w-7 items-center justify-center rounded-full border border-blue-500/30 bg-[#101a32] px-1.5 text-[10px] font-semibold tracking-wider text-blue-300">
+                    {step.number}
+                  </span>
 
-                  {index < process.length - 1 && (
-                    <ArrowRight
-                      size={17}
-                      className="absolute right-1 top-2 hidden text-slate-500 lg:block"
-                    />
-                  )}
-                </motion.article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+                </div>
+
+                {/* Mobile Connecting Line */}
+                <div
+                  aria-hidden="true"
+                  className="h-px flex-1 bg-linear-to-r from-blue-500/30 to-transparent lg:hidden"
+                />
+
+              </div>
+
+              {/* Step Content */}
+              <div className="relative mt-5 flex flex-1 flex-col rounded-xl border border-white/[0.07] bg-white/[0.025] p-5 transition-all duration-300 group-hover:border-blue-500/25 group-hover:bg-blue-500/[0.04] lg:mt-7 lg:p-5">
+
+                {/* Top Accent */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-5 top-0 h-px bg-linear-to-r from-transparent via-blue-500/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-400/80">
+                  Step {String(index + 1).padStart(2, "0")}
+                </p>
+
+                <h3 className="mt-3 text-base font-semibold tracking-[-0.025em] text-white transition-colors duration-300 group-hover:text-blue-300">
+                  {step.title}
+                </h3>
+
+                <p className="mt-2.5 text-xs leading-6 text-slate-400 sm:text-sm">
+                  {step.description}
+                </p>
+
+              </div>
+
+              {/* Desktop Direction Arrow */}
+              {index < process.length - 1 && (
+                <div className="absolute -right-5 top-7 z-20 hidden h-6 w-6 items-center justify-center rounded-full border border-blue-500/20 bg-[#080d18] lg:flex">
+
+                  <ArrowRight
+                    size={12}
+                    strokeWidth={1.8}
+                    className="text-blue-400"
+                  />
+
+                </div>
+              )}
+
+            </motion.article>
+          );
+        })}
+
+      </div>
+    </div>
+
+  </div>
+</section>
 
       {/* TECHNOLOGY STACK */}
       <section className="py-12 sm:py-16 lg:py-20">
@@ -675,77 +823,144 @@ export default function EngineeringPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative isolate overflow-hidden bg-[#080711] text-white">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_65%,rgba(109,40,217,0.30),transparent_45%)]"
-        />
+{/* CTA */}
+<section className="relative isolate overflow-hidden bg-[#05060c] text-white">
 
-        <div className="relative mx-auto grid w-full max-w-360 gap-7 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-[1fr_0.8fr] md:items-center lg:px-12">
-          <Reveal className="relative z-10 max-w-xl">
-            <SectionLabel dark>Let's build together</SectionLabel>
+  {/* Background Image */}
+  <div className="absolute inset-0 overflow-hidden">
 
-            <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl">
-              Have a product idea or
-              <br />
-              a <span className="bg-linear-to-r from-blue-800 to-blue-400 bg-clip-text text-transparent">technical challenge?</span>
-            </h2>
+    <div className="absolute inset-y-0 right-0 w-full md:w-[65%]">
+      <Image
+        src="/images/engineering/work-with-us-bg.png"
+        alt="Mountain landscape representing the journey from ideas to real-world impact"
+        fill
+        sizes="(max-width: 767px) 100vw, 65vw"
+        className="object-cover object-center opacity-90"
+      />
+    </div>
 
-            <p className="mt-3 max-w-lg text-sm leading-6 text-slate-300 sm:text-base">
-              We'd love to hear about it. Let's explore how we can work
-              together.
-            </p>
+    {/* Horizontal Fade */}
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 bg-linear-to-r from-[#05060c] via-[#05060c]/90 to-transparent md:via-[#05060c]/45"
+    />
 
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/contact"
-                className="group inline-flex min-h-11 items-center gap-2 rounded-lg bg-blue-800 px-5 py-3 text-xs font-semibold text-white transition hover:bg-blue-600 sm:text-sm"
-              >
-                Start a Project
-                <ArrowRight
-                  size={15}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
+    {/* Bottom Fade */}
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 bg-linear-to-t from-[#05060c] via-transparent to-[#05060c]/20"
+    />
 
-              <Link
-                href="/about"
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-xs font-semibold text-white transition hover:border-blue-400 hover:bg-white/5 sm:text-sm"
-              >
-                About Axeiro
-                <ArrowUpRight size={14} />
-              </Link>
-            </div>
-          </Reveal>
+    {/* Subtle Blue Glow */}
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_70%,rgba(37,99,235,0.12),transparent_45%)]"
+    />
 
-          <div className="relative min-h-47.5 overflow-hidden rounded-2xl border border-white/10 bg-[#11101d] md:min-h-62.5">
-            <Image
-              src="/images/engineering/work-with-us-bg.jpg"
-              alt="Mountain landscape representing the journey from ideas to real-world impact"
-              fill
-              sizes="(max-width: 767px) 90vw, 40vw"
-              className="object-cover object-center opacity-80"
-            />
+    {/* Mobile Overlay */}
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 bg-[#05060c]/65 md:hidden"
+    />
 
-            <div className="absolute inset-0 bg-linear-to-r from-[#080711]/70 via-[#080711]/20 to-[#080711]/40" />
+  </div>
 
-            <div className="absolute bottom-5 left-5">
-              <p className="text-xs tracking-[0.18em] text-blue-300">
-                AXEIRO ENGINEERING
-              </p>
+  {/* Section Content */}
+  <div className="relative mx-auto grid w-full max-w-360 gap-10 px-5 py-14 sm:px-8 sm:py-20 md:min-h-100 md:grid-cols-[1fr_0.8fr] md:items-center lg:min-h-115 lg:px-12 lg:py-24">
 
-              <p className="mt-2 text-xl font-semibold leading-tight sm:text-2xl">
-                From Ideas
-                <br />
-                to Real-World
-                <br />
-                <span className="text-blue-400">Impact.</span>
-              </p>
-            </div>
-          </div>
+    {/* Left Content */}
+    <Reveal className="relative z-20 max-w-2xl">
+
+      <SectionLabel dark>
+        Let's build together
+      </SectionLabel>
+
+      <h2 className="mt-5 text-[clamp(2rem,4vw,3.8rem)] font-semibold leading-[1.12] tracking-[-0.055em] text-white">
+        Have a product idea or
+        <br className="hidden lg:block" />
+        a{" "}
+        <span className="bg-linear-to-r from-blue-600 via-blue-500 to-blue-300 bg-clip-text text-transparent">
+          technical challenge?
+        </span>
+      </h2>
+
+      <p className="mt-5 max-w-md text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">
+        We'd love to hear about it. Let's explore how we can work
+        together.
+      </p>
+
+      {/* CTA Buttons */}
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+
+        <Link
+          href="/contact"
+          className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-blue-500/30 bg-blue-700 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-600 hover:shadow-[0_0_30px_rgba(37,99,235,0.25)]"
+        >
+          Start a Project
+
+          <ArrowRight
+            size={16}
+            strokeWidth={1.8}
+            className="transition-transform duration-300 group-hover:translate-x-1"
+          />
+        </Link>
+
+        <Link
+          href="/about"
+          className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400/50 hover:bg-white/10"
+        >
+          About Axeiro
+
+          <ArrowUpRight
+            size={16}
+            strokeWidth={1.7}
+            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </Link>
+
+      </div>
+    </Reveal>
+
+    {/* Right Content */}
+    <Reveal className="relative z-10 flex h-full min-h-35 flex-col justify-end md:items-end md:justify-end">
+
+      <div className="w-fit md:mb-1 md:text-right">
+
+        {/* Engineering Label */}
+        <div className="flex items-center gap-3 md:justify-end">
+
+          <span className="h-px w-8 bg-blue-400/70" />
+
+          <p className="text-[10px] font-medium tracking-[0.22em] text-blue-300">
+            AXEIRO ENGINEERING
+          </p>
+
         </div>
-      </section>
+
+        {/* Visual Heading */}
+        <p className="mt-4 text-2xl font-semibold leading-[1.15] tracking-[-0.045em] text-white sm:text-3xl lg:text-4xl">
+          From Ideas
+          <br />
+          to Real-World
+          <br />
+          <span className="bg-linear-to-r from-blue-800 to-blue-300 bg-clip-text text-transparent">
+            Impact.
+          </span>
+        </p>
+
+      </div>
+
+    </Reveal>
+
+  </div>
+
+  {/* Subtle Bottom Border */}
+  <div
+    aria-hidden="true"
+    className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-blue-500/30 to-transparent"
+  />
+
+</section>
     </main>
   );
 }

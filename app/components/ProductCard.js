@@ -46,7 +46,7 @@ export default function ProductCard({ product, index = 0 }) {
             alt={`${product.name} visual`}
             fill
             sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, (max-width: 1279px) 30vw, 20vw"
-            className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+            className=" object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           />
         </Link>
 

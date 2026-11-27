@@ -168,8 +168,8 @@ function CareerButton({ href, children, secondary = false }) {
       href={href}
       className={`group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-3 text-xs font-semibold transition-all duration-300 sm:text-sm ${
         secondary
-          ? "border border-white/20 text-white hover:border-violet-400 hover:bg-white/5"
-          : "bg-violet-600 text-white hover:bg-violet-500"
+          ? "border border-white/20 text-white hover:border-blue-400 hover:bg-white/5"
+          : "bg-blue-600 text-white hover:bg-blue-500"
       }`}
     >
       {children}
@@ -190,10 +190,10 @@ function CareerCard({ job, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.4, delay: index * 0.06 }}
-      className="group rounded-xl border border-white/10 bg-white/[0.025] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/40 hover:bg-white/[0.045] sm:p-6"
+      className="group rounded-xl border border-white/10 bg-white/[0.025] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-white/[0.045] sm:p-6"
     >
       <div className="flex items-start justify-between gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-300">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10 text-blue-300">
           <Icon size={22} strokeWidth={1.6} />
         </span>
 
@@ -235,7 +235,7 @@ function CareerCard({ job, index }) {
 
       <Link
         href={`/contact?subject=${encodeURIComponent(`Careers: ${job.title}`)}`}
-        className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-violet-300 transition-colors hover:text-white"
+        className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-blue-300 transition-colors hover:text-white"
       >
         Express Interest
         <ArrowUpRight size={15} />
@@ -251,14 +251,14 @@ function FAQItem({ question, answer, open, onClick }) {
         type="button"
         aria-expanded={open}
         onClick={onClick}
-        className="flex w-full items-center justify-between gap-4 py-4 text-left text-xs font-medium text-white transition-colors hover:text-violet-300 sm:text-sm"
+        className="flex w-full items-center justify-between gap-4 py-4 text-left text-xs font-medium text-white transition-colors hover:text-blue-300 sm:text-sm"
       >
         <span>{question}</span>
 
         <ChevronDown
           size={16}
           className={`shrink-0 text-slate-400 transition-transform duration-200 ${
-            open ? "rotate-180 text-violet-400" : ""
+            open ? "rotate-180 text-blue-400" : ""
           }`}
         />
       </button>
@@ -296,7 +296,7 @@ export default function CareersPage() {
             <h1 className="mt-5 text-4xl font-semibold leading-[1.04] tracking-[-0.06em] sm:text-5xl lg:text-6xl">
               Build What
               <br />
-              Comes <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Next.</span>
+              Comes <span className="bg-linear-to-r from-blue-800 to-cyan-400 bg-clip-text text-transparent">Next.</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
@@ -322,7 +322,7 @@ export default function CareersPage() {
                 { icon: HeartHandshake, title: "Work Together" },
               ].map(({ icon: Icon, title }) => (
                 <div key={title} className="flex items-center gap-2">
-                  <Icon size={19} className="shrink-0 text-violet-400" />
+                  <Icon size={19} className="shrink-0 text-blue-400" />
                   <span className="text-[10px] font-medium text-slate-200 sm:text-xs">
                     {title}
                   </span>
@@ -358,7 +358,7 @@ export default function CareersPage() {
                   key={label}
                   className="flex items-center gap-2 rounded-lg border border-white/15 bg-black/40 px-3 py-3 backdrop-blur-md"
                 >
-                  <Icon size={17} className="shrink-0 text-violet-300" />
+                  <Icon size={17} className="shrink-0 text-blue-300" />
                   <span className="text-[10px] font-medium text-white sm:text-xs">
                     {label}
                   </span>
@@ -381,10 +381,10 @@ export default function CareersPage() {
             >
               <SectionLabel dark>Life at Axeiro</SectionLabel>
 
-              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.05em] sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tighter sm:text-4xl">
                 More Than a Job.
                 <br />
-                <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-blue-800 to-cyan-400 bg-clip-text text-transparent">
                   A Chance to Build.
                 </span>
               </h2>
@@ -405,9 +405,9 @@ export default function CareersPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.06, duration: 0.4 }}
-                  className="rounded-xl border border-white/10 bg-white/[0.025] p-5 transition-colors hover:border-violet-500/30 sm:p-6"
+                  className="rounded-xl border border-white/10 bg-white/2.5 p-5 transition-colors hover:border-blue-500/30 sm:p-6"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-300">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10 text-blue-300">
                     <Icon size={22} strokeWidth={1.6} />
                   </span>
 
@@ -430,10 +430,10 @@ export default function CareersPage() {
             <div className="max-w-2xl">
               <SectionLabel dark>Opportunities</SectionLabel>
 
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-semibold tracking-tighter sm:text-4xl">
                 Find Your Place
                 <br />
-                <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-blue-800 to-cyan-400 bg-clip-text text-transparent">
                   in What We're Building.
                 </span>
               </h2>
@@ -446,7 +446,7 @@ export default function CareersPage() {
 
             <Link
               href="/contact?subject=Career%20Enquiry"
-              className="group inline-flex min-h-10 w-fit items-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 text-xs font-semibold transition hover:border-violet-400 hover:text-violet-300"
+              className="group inline-flex min-h-10 w-fit items-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 text-xs font-semibold transition hover:border-blue-400 hover:text-blue-300"
             >
               General Career Enquiry
               <ArrowUpRight size={14} />
@@ -472,10 +472,10 @@ export default function CareersPage() {
           <div className="max-w-2xl">
             <SectionLabel dark>Our process</SectionLabel>
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-semibold tracking-tighter sm:text-4xl">
               A Clear Path
               <br />
-              <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-blue-800 to-cyan-400 bg-clip-text text-transparent">
                 From Application to Impact.
               </span>
             </h2>
@@ -494,9 +494,9 @@ export default function CareersPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.07, duration: 0.4 }}
-                className="relative border-l border-violet-500/40 pl-5 sm:border-l-0 sm:border-t sm:pl-0 sm:pt-5"
+                className="relative border-l border-blue-500/40 pl-5 sm:border-l-0 sm:border-t sm:pl-0 sm:pt-5"
               >
-                <span className="text-xs font-semibold tracking-[0.16em] text-violet-400">
+                <span className="text-xs font-semibold tracking-[0.16em] text-blue-400">
                   STEP {step.number}
                 </span>
 
@@ -509,7 +509,7 @@ export default function CareersPage() {
                 {index < hiringSteps.length - 1 && (
                   <ArrowRight
                     size={16}
-                    className="absolute right-0 top-6 hidden text-violet-500 lg:block"
+                    className="absolute right-0 top-6 hidden text-blue-500 lg:block"
                   />
                 )}
               </motion.article>
@@ -524,8 +524,8 @@ export default function CareersPage() {
           <div>
             <SectionLabel dark>Frequently asked questions</SectionLabel>
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">
-              Quick <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Answers.</span>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tighter sm:text-4xl">
+              Quick <span className="bg-linear-to-r from-blue-800 to-cyan-400 bg-clip-text text-transparent">Answers.</span>
             </h2>
 
             <p className="mt-4 max-w-md text-sm leading-7 text-slate-400">
@@ -535,7 +535,7 @@ export default function CareersPage() {
 
             <Link
               href="/contact"
-              className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-violet-300 transition-colors hover:text-white"
+              className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-blue-300 transition-colors hover:text-white"
             >
               Ask us a question
               <ArrowUpRight size={15} />
@@ -569,9 +569,9 @@ export default function CareersPage() {
           <div className="max-w-2xl">
             <SectionLabel dark>Build with us</SectionLabel>
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-semibold tracking-tighter sm:text-4xl">
               Have Something
-              <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-blue-800 to-cyan-400 bg-clip-text text-transparent">
                 {" "}to Contribute?
               </span>
             </h2>

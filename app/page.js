@@ -216,7 +216,7 @@ export default function HomePage() {
 
           {/* Ecosystem illustration */}
           <Image
-            src="/images/home/products.png"
+            src="/images/common/product.png"
             alt="Axeiro ecosystem connecting cloud, safety, commerce, trading and developer infrastructure"
             width={1100}
             height={1000}
