@@ -33,7 +33,7 @@ const products = [
     status: "In Development",
     tone: "blue",
     icon: Cloud,
-    image: "/images/products/axeiro-cloud.avif",
+    image: "/images/products/axeiro-cloud.png",
     href: "/products/cloud",
     capabilities: [
       "Application deployment",
@@ -51,7 +51,7 @@ const products = [
     status: "Prototype",
     tone: "emerald",
     icon: ShieldCheck,
-    image: "/images/products/asi.avif",
+    image: "/images/products/asi.png",
     href: "/products/safety",
     capabilities: [
       "Edge AI and sensing",
@@ -69,7 +69,7 @@ const products = [
     status: "Building",
     tone: "amber",
     icon: ShoppingCart,
-    image: "/images/products/electramart.avif",
+    image: "/images/products/electramart.png",
     href: "/products/electramart",
     capabilities: [
       "Product discovery",
@@ -87,7 +87,7 @@ const products = [
     status: "R&D",
     tone: "rose",
     icon: ChartNoAxesColumn,
-    image: "/images/products/algo.avif",
+    image: "/images/products/algo.png",
     href: "/products/algo",
     capabilities: [
       "Trading system foundations",
@@ -105,7 +105,7 @@ const products = [
     status: "Concept",
     tone: "blue",
     icon: Box,
-    image: "/images/products/axeiro-forge.avif",
+    image: "/images/products/axeiro-forge.png",
     href: "/products/forge",
     capabilities: [
       "Developer workflows",
@@ -206,7 +206,7 @@ function ProductCard({ product, index }) {
       whileHover={{ y: -5 }}
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-colors duration-300 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/[0.06]"
     >
-      <div className="relative flex min-h-45 items-center justify-center overflow-hidden bg-[#f5f3fa] p-5 sm:min-h-[200px]">
+      <div className="relative flex min-h-45 items-center justify-center overflow-hidden bg-[#f5f3fa] p-5 sm:min-h-70">
         <div
           aria-hidden="true"
           className={`absolute inset-0 bg-linear-to-br ${style.glow} via-transparent to-transparent opacity-80`}
@@ -222,7 +222,7 @@ function ProductCard({ product, index }) {
           width={560}
           height={350}
           sizes="(max-width: 639px) 90vw, (max-width: 1023px) 44vw, (max-width: 1279px) 29vw, 22vw"
-          className="relative z-10 h-32 w-full rounded-xl object-cover shadow-sm transition-transform duration-700 group-hover:scale-[1.04] sm:h-36"
+          className="relative z-10 h-32 w-full rounded-xl  shadow-sm transition-transform duration-700 group-hover:scale-[1.04] sm:h-66"
         />
 
         <span

@@ -33,7 +33,7 @@ const products = [
     status: "R&D",
     tone: "blue",
     icon: FaCloud,
-    image: "/images/products/axeiro-cloud.avif",
+    image: "/images/products/axeiro-cloud.png",
     href: "/products/cloud",
   },
   {
@@ -44,7 +44,7 @@ const products = [
     status: "Prototype",
     tone: "coral",
     icon: FaShieldHalved,
-    image: "/images/products/asi.avif",
+    image: "/images/products/asi.png",
     href: "/products/safety",
   },
   {
@@ -55,7 +55,7 @@ const products = [
     status: "Concept",
     tone: "amber",
     icon: FaCartShopping,
-    image: "/images/products/electramart.avif",
+    image: "/images/products/electramart.png",
     href: "/products/electramart",
   },
   {
@@ -66,7 +66,7 @@ const products = [
     status: "R&D",
     tone: "coral",
     icon: FaChartColumn,
-    image: "/images/products/algo.avif",
+    image: "/images/products/algo.png",
     href: "/products/algo",
   },
   {
@@ -77,7 +77,7 @@ const products = [
     status: "Concept",
     tone: "blue",
     icon: FaBox,
-    image: "/images/products/axeiro-forge.avif",
+    image: "/images/products/axeiro-forge.png",
     href: "/products/forge",
   },
 ];

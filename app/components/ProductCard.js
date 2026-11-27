@@ -8,15 +8,15 @@ import { ArrowUpRight } from "lucide-react";
 
 const toneStyles = {
   violet: {
-    icon: "bg-[#eee9ff] text-[#6336f5]",
+    icon: " text-[#6336f5]",
     badge: "border-[#dcd0ff] bg-[#f4f0ff] text-[#6336f5]",
   },
   coral: {
-    icon: "bg-[#fff0eb] text-[#e46c4f]",
+    icon: " text-[#e46c4f]",
     badge: "border-[#f6d5ca] bg-[#fff5f1] text-[#c65c42]",
   },
   amber: {
-    icon: "bg-[#fff5df] text-[#b77a13]",
+    icon: " text-[#b77a13]",
     badge: "border-[#f0dfb9] bg-[#fff8e9] text-[#9a6710]",
   },
 };
@@ -56,14 +56,14 @@ export default function ProductCard({ product, index = 0 }) {
       <Link
         href={product.href}
         aria-label={`Explore ${product.name}`}
-        className="relative mb-5 block aspect-[1.65/1] overflow-hidden rounded-xl bg-[#f5f4f1] outline-none focus-visible:ring-2 focus-visible:ring-[#6336f5] focus-visible:ring-offset-2"
+        className="relative mb-5 block aspect-[1.65/1] outline-none focus-visible:ring-2 focus-visible:ring-[#6336f5] focus-visible:ring-offset-2"
       >
         <Image
           src={product.image}
           alt={`${product.name} visual`}
           fill
-          sizes="(max-width: 639px) 90vw, (max-width: 1023px) 42vw, (max-width: 1440px) 25vw, 320px"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          sizes="(max-width: 639px) 90vw, (max-width: 1023px) 42vw, (max-width: 1440px) 25vw, 420px"
+          className=" transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
       </Link>
 
