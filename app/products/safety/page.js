@@ -18,12 +18,10 @@ import {
   Building2,
   Users,
   Factory,
-  CarFront,
   Camera,
   Eye,
   LockKeyhole,
   Activity,
-  CheckCircle2,
 } from "lucide-react";
 
 import SectionLabel from "../../components/SectionLabel";
@@ -143,8 +141,8 @@ const reveal = {
   },
 };
 
-const purpleGradient =
-  "bg-gradient-to-r from-violet-600 via-violet-600 to-fuchsia-500 bg-clip-text text-transparent";
+const blueGradient =
+  "bg-linear-to-r from-blue-600 via-blue-600 to-cyan-500 bg-clip-text text-transparent";
 
 function Reveal({ children, className = "" }) {
   return (
@@ -167,9 +165,10 @@ function FeatureCard({ icon: Icon, title, description, index = 0 }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, delay: index * 0.06 }}
-      className="rounded-2xl border border-slate-200/80 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg hover:shadow-violet-950/[0.05] sm:p-6"
+      className="group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300/60 hover:shadow-lg hover:shadow-blue-950/5 sm:p-7"
     >
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full border border-blue-100/80" />
+      <span className="relative flex h-14 w-14 items-center justify-center rounded-xl border border-blue-100 bg-linear-to-br from-blue-50 to-blue-100/50 text-blue-600">
         <Icon size={22} strokeWidth={1.7} />
       </span>
 
@@ -193,9 +192,9 @@ function UseCaseCard({ item, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, delay: index * 0.07 }}
-      className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-xl hover:shadow-violet-950/[0.05]"
+      className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/[0.05]"
     >
-      <div className="relative h-48 overflow-hidden bg-slate-100 sm:h-44 lg:h-48">
+      <div className="relative h-56 overflow-hidden bg-slate-100 lg:h-64">
         <Image
           src={item.image}
           alt={item.title}
@@ -204,16 +203,16 @@ function UseCaseCard({ item, index }) {
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent opacity-70" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/35 to-transparent opacity-70" />
 
         <span className="absolute bottom-3 left-3 rounded-full border border-white/30 bg-black/40 px-3 py-1.5 text-[9px] font-medium tracking-[0.1em] text-white backdrop-blur-md">
           {item.category}
         </span>
       </div>
 
-      <div className="p-5">
+      <div className="p-6 sm:p-7">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
             <Icon size={18} strokeWidth={1.7} />
           </span>
 
@@ -232,7 +231,7 @@ function UseCaseCard({ item, index }) {
 
 export default function SafetyPage() {
   return (
-    <main className="overflow-hidden bg-[#fcfbfa] text-[#111116]">
+    <main className="overflow-hidden bg-[#fafbff] text-[#111116]">
       {/* HERO */}
       <section className="relative isolate overflow-hidden border-b border-slate-200/70">
         {/* Dark visual area */}
@@ -265,7 +264,7 @@ export default function SafetyPage() {
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#fcfbfa] via-black/10 to-black/15" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#fafbff] via-black/10 to-black/15" />
         </div>
 
         <div className="relative mx-auto grid w-full max-w-360 gap-8 px-5 pb-12 pt-8 sm:px-8 sm:pb-16 md:min-h-[590px] md:grid-cols-[1fr_0.38fr] md:items-center md:py-24 lg:min-h-[630px] lg:px-12">
@@ -282,7 +281,7 @@ export default function SafetyPage() {
               <br />
               for People,
               <br />
-              <span className={purpleGradient}>Places and Cities.</span>
+              <span className={blueGradient}>Places and Cities.</span>
             </h1>
 
             <p className="mt-5 max-w-[510px] text-sm leading-7 text-slate-600 sm:text-base">
@@ -294,7 +293,7 @@ export default function SafetyPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/contact?interest=axeiro-safety"
-                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-[#111116] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/10 transition hover:-translate-y-0.5 hover:bg-violet-700"
+                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-[#111116] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/10 transition hover:-translate-y-0.5 hover:bg-blue-700"
               >
                 Get Early Access
                 <ArrowRight
@@ -305,7 +304,7 @@ export default function SafetyPage() {
 
               <Link
                 href="/contact"
-                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 bg-white/90 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-violet-300 hover:text-violet-700"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 bg-white/90 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
               >
                 Talk to Our Team
               </Link>
@@ -324,7 +323,7 @@ export default function SafetyPage() {
               <br />
               Intelligence.
               <br />
-              <span className="text-violet-400">Safer Futures.</span>
+              <span className="text-blue-400">Safer Futures.</span>
             </p>
 
             <div className="my-5 h-1 w-8 rounded-full bg-white" />
@@ -339,14 +338,14 @@ export default function SafetyPage() {
 
       {/* WHY ASI */}
       <section className="py-14 sm:py-16 lg:py-20">
-        <div className="mx-auto grid w-full max-w-360 gap-8 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12 lg:px-12">
+        <div className="mx-auto grid w-full max-w-360 gap-8 px-5 sm:px-8 lg:grid-cols-1 lg:gap-10 lg:px-12">
           <Reveal className="max-w-xl">
             <SectionLabel>Why Axeiro Safety</SectionLabel>
 
             <h2 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl">
               Real-World Safety,
               <br />
-              Powered by <span className={purpleGradient}>Technology.</span>
+              Powered by <span className={blueGradient}>Technology.</span>
             </h2>
 
             <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
@@ -366,7 +365,7 @@ export default function SafetyPage() {
       </section>
 
       {/* VISION */}
-      <section className="relative isolate overflow-hidden bg-[#050711] py-14 text-white sm:py-16 lg:py-20">
+      <section className="relative isolate overflow-hidden bg-[#020b18] py-14 text-white sm:py-16 lg:py-20">
         <div className="absolute inset-0">
           <Image
             src="/images/safety/safety-vision.jpg"
@@ -377,9 +376,9 @@ export default function SafetyPage() {
           />
         </div>
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#03050c]/95 via-[#03050c]/75 to-[#03050c]/65" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#020b18]/95 via-[#020b18]/45 to-[#020b18]/40" />
 
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_45%,rgba(124,58,237,0.22),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_45%,rgba(37,99,235,0.22),transparent_55%)]" />
 
         <div className="relative mx-auto grid w-full max-w-360 gap-9 px-5 sm:px-8 md:grid-cols-[1fr_0.6fr] md:items-center lg:grid-cols-[1fr_0.42fr] lg:gap-16 lg:px-12">
           <Reveal className="max-w-xl">
@@ -388,7 +387,7 @@ export default function SafetyPage() {
             <h2 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
               Safer Communities
               <br />
-              <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent">
                 Through Intelligence.
               </span>
             </h2>
@@ -413,9 +412,9 @@ export default function SafetyPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: index * 0.06 }}
-                className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-3 backdrop-blur-sm sm:p-4"
+                className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#142c48]/75 p-4 backdrop-blur-md sm:p-5"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-violet-300">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-blue-300">
                   <Icon size={20} strokeWidth={1.6} />
                 </span>
 
@@ -438,7 +437,7 @@ export default function SafetyPage() {
               <h2 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl">
                 From Detection
                 <br />
-                to <span className={purpleGradient}>Real-World Impact.</span>
+                to <span className={blueGradient}>Real-World Impact.</span>
               </h2>
             </Reveal>
 
@@ -467,7 +466,7 @@ export default function SafetyPage() {
               <h2 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl">
                 Real Solutions
                 <br />
-                Across <span className={purpleGradient}>Multiple Domains.</span>
+                Across <span className={blueGradient}>Multiple Domains.</span>
               </h2>
             </div>
 
@@ -487,26 +486,27 @@ export default function SafetyPage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="py-14 sm:py-16 lg:py-20">
+      <section className="relative isolate overflow-hidden bg-[#050914] py-14 text-white sm:py-16 lg:py-20">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_30%,rgba(37,99,235,0.18),transparent_60%)]" />
         <div className="mx-auto w-full max-w-360 px-5 sm:px-8 lg:px-12">
-          <div className="grid gap-7 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-12">
+          <div className="grid gap-7 lg:grid-cols-1 lg:gap-10">
             <Reveal>
-              <SectionLabel>How it works</SectionLabel>
+              <SectionLabel dark>How it works</SectionLabel>
 
               <h2 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl">
                 A Connected
                 <br />
-                Safety <span className={purpleGradient}>Infrastructure.</span>
+                Safety <span className="bg-linear-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">Infrastructure.</span>
               </h2>
 
-              <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
+              <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
                 ASI connects edge devices, intelligent software, and cloud
                 systems to deliver event awareness and actionable insights.
               </p>
 
               <Link
                 href="/contact?interest=axeiro-safety"
-                className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-violet-700 transition hover:text-violet-900"
+                className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-300 transition hover:text-blue-100"
               >
                 Discuss a use case
                 <ArrowRight
@@ -516,7 +516,7 @@ export default function SafetyPage() {
               </Link>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {workflow.map(
                 ({ number, icon: Icon, title, description }, index) => (
                   <motion.article
@@ -525,10 +525,10 @@ export default function SafetyPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.45, delay: index * 0.07 }}
-                    className="relative rounded-2xl border border-slate-200/80 bg-white p-5"
+                    className="relative rounded-2xl border border-white/10 bg-[#0c1425] p-6"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10 text-blue-300">
                         <Icon size={21} strokeWidth={1.7} />
                       </span>
 
@@ -539,7 +539,7 @@ export default function SafetyPage() {
 
                     <h3 className="mt-5 text-base font-semibold">{title}</h3>
 
-                    <p className="mt-2 text-xs leading-6 text-slate-600">
+                    <p className="mt-2 text-xs leading-6 text-slate-300">
                       {description}
                     </p>
 
@@ -547,7 +547,7 @@ export default function SafetyPage() {
                       <ArrowRight
                         aria-hidden="true"
                         size={15}
-                        className="absolute -right-2.5 top-1/2 z-10 hidden text-violet-500 xl:block"
+                        className="absolute -right-5 top-1/2 z-10 hidden -translate-y-1/2 text-blue-400 lg:block"
                       />
                     )}
                   </motion.article>
@@ -558,8 +558,8 @@ export default function SafetyPage() {
 
           {/* Privacy callout */}
           <Reveal className="mt-8">
-            <div className="flex flex-col gap-4 rounded-2xl border border-violet-100 bg-violet-50/70 p-5 sm:flex-row sm:items-start sm:p-6">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-violet-600 shadow-sm">
+            <div className="flex flex-col gap-4 rounded-2xl border border-blue-400/20 bg-blue-500/10 p-5 sm:flex-row sm:items-start sm:p-6">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
                 <LockKeyhole size={22} />
               </span>
 
@@ -568,7 +568,7 @@ export default function SafetyPage() {
                   Privacy-aware by design
                 </h3>
 
-                <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-600">
+                <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-300">
                   Where supported by the specific device and deployment,
                   sensitive signals can be analysed locally and converted into
                   event information rather than sending raw input to the cloud.
@@ -582,16 +582,12 @@ export default function SafetyPage() {
       </section>
 
       {/* CTA */}
-      <section className="relative isolate overflow-hidden bg-[#090713] py-12 text-white sm:py-14 lg:py-16">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_100%,rgba(109,40,217,0.36),transparent_45%)]"
-        />
-
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(135deg,transparent_48%,rgba(124,58,237,0.10)_49%,transparent_50%,transparent_58%,rgba(124,58,237,0.08)_59%,transparent_60%)]"
-        />
+      <section className="relative isolate overflow-hidden bg-[#050914] py-12 text-white sm:py-14 lg:py-16">
+        <div className="pointer-events-none absolute inset-0 -z-20">
+          <Image src="/images/common/cta-bg.png" alt="" fill sizes="100vw" className="object-cover object-center" />
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-[#050914]/95 via-[#050914]/65 to-[#050914]/35" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#050914]/40 md:hidden" />
 
         <div className="relative mx-auto flex w-full max-w-360 flex-col gap-7 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
           <Reveal className="max-w-2xl">
@@ -600,7 +596,7 @@ export default function SafetyPage() {
             <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-[-0.055em] sm:text-4xl">
               Interested in
               <br className="sm:hidden" />{" "}
-              <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent">
                 Axeiro Safety (ASI)?
               </span>
             </h2>
@@ -614,7 +610,7 @@ export default function SafetyPage() {
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               href="/contact?interest=axeiro-safety"
-              className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-500"
+              className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-500"
             >
               Get Early Access
               <ArrowRight
@@ -625,7 +621,7 @@ export default function SafetyPage() {
 
             <Link
               href="/contact"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:border-violet-300 hover:bg-white/5"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:border-blue-300 hover:bg-white/5"
             >
               Talk to Our Team
               <ArrowUpRight size={15} />

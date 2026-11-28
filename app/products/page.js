@@ -33,7 +33,7 @@ const products = [
     status: "In Development",
     tone: "blue",
     icon: Cloud,
-    image: "/images/products/cloud.png",
+    image: "/images/products/Neon Cloud Data Center Cityscape.png",
     href: "/products/cloud",
     capabilities: [
       "Application deployment",

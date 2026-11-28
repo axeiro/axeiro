@@ -32,7 +32,7 @@ const products = [
     status: "R&D",
     tone: "blue",
     icon: FaCloud,
-    image: "/images/products/axeiro-cloud.png",
+    image: "/images/products/cloud.png",
     href: "/products/cloud",
   },
   {

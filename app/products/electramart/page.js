@@ -185,157 +185,223 @@ function CategoryCard({ category, index }) {
 export default function ElectraMartPage() {
   return (
     <main className="overflow-hidden bg-[#fcfbfa] text-[#111116]">
-      {/* HERO */}
-      <section className="relative isolate overflow-hidden border-b border-slate-200/70">
+{/* HERO */}
+<section className="relative isolate overflow-hidden border-b border-slate-200/70 bg-white">
+
+  {/* Background */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_45%,rgba(37,99,235,0.07),transparent_48%),linear-gradient(115deg,#ffffff_0%,#ffffff_45%,#f5f8ff_100%)]"
+  />
+
+  <div className="relative mx-auto grid w-full max-w-360 gap-10 px-5 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12 lg:px-12 lg:py-20">
+
+    {/* LEFT CONTENT */}
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      variants={reveal}
+      className="relative z-10 max-w-[610px]"
+    >
+      <SectionLabel>Axeiro ElectraMart</SectionLabel>
+
+      <h1 className="mt-6 text-[clamp(2.8rem,5.5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.065em] text-[#111116]">
+        Powering
+        <br />
+        Smarter{" "}
+        <span className={purpleGradient}>
+          Commerce.
+        </span>
+      </h1>
+
+      <p className="mt-6 max-w-[520px] text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
+        A commerce platform initiative focused on electrical and
+        industrial products. ElectraMart aims to bring product
+        discovery, organised catalogues, and purchasing workflows into
+        a more accessible digital experience.
+      </p>
+
+      {/* CTA BUTTONS */}
+      <div className="mt-8 flex flex-wrap gap-3">
+
+        <Link
+          href="#categories"
+          className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#111116] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/15"
+        >
+          Explore Categories
+
+          <ArrowRight
+            size={16}
+            className="transition-transform duration-300 group-hover:translate-x-1"
+          />
+        </Link>
+
+        <Link
+          href="/contact?interest=electramart"
+          className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white/80 px-6 py-3 text-sm font-semibold text-slate-800 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700"
+        >
+          Partner With Us
+
+          <ArrowUpRight
+            size={15}
+            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </Link>
+
+      </div>
+
+      {/* PRODUCT HIGHLIGHTS */}
+      <div className="mt-9 flex flex-wrap gap-x-7 gap-y-4 border-t border-slate-200/80 pt-6">
+
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-blue-600">
+            <Zap size={19} strokeWidth={1.7} />
+          </span>
+
+          <span className="text-xs font-medium text-slate-600">
+            Electrical Products
+          </span>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-blue-600">
+            <Building2 size={19} strokeWidth={1.7} />
+          </span>
+
+          <span className="text-xs font-medium text-slate-600">
+            Industrial Supply
+          </span>
+        </div>
+
+      </div>
+    </motion.div>
+
+    {/* RIGHT — COMMERCE VISUAL */}
+    <motion.div
+      initial={{ opacity: 0, scale: 0.96, x: 12 }}
+      animate={{ opacity: 1, scale: 1, x: 0 }}
+      transition={{ duration: 0.75, delay: 0.12 }}
+      className="relative mx-auto w-full max-w-[750px] lg:max-w-none"
+    >
+
+      {/* Image Container */}
+      <div className="relative h-85 w-full sm:h-120 lg:h-135 xl:h-150">
+
+        {/* Outer Decorative Circle */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_42%,rgba(124,58,237,0.10),transparent_43%),linear-gradient(115deg,#fff_0%,#fcfbff_58%,#f8f6ff_100%)]"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-200/50 sm:h-110 sm:w-110"
         />
 
+        {/* Inner Decorative Circle */}
         <div
           aria-hidden="true"
-          className="absolute -right-24 top-10 hidden h-[460px] w-[460px] rounded-full border border-blue-200/40 lg:block"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-200/40 sm:h-85 sm:w-85"
         />
 
+        {/* Background Glow */}
         <div
           aria-hidden="true"
-          className="absolute -right-10 top-24 hidden h-[340px] w-[340px] rounded-full border border-blue-200/30 lg:block"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[65%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-300/15 blur-[90px]"
         />
 
-        <div className="relative mx-auto grid w-full max-w-360 gap-8 px-5 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-10 lg:px-12 lg:py-20">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={reveal}
-            className="relative z-10 max-w-[610px]"
-          >
-            <SectionLabel>Axeiro ElectraMart</SectionLabel>
+        {/* Main Hero Image */}
+        <Image
+          src="/images/products/electramart/electramart-hero.avif"
+          alt="Electrical and industrial products organised for commerce"
+          fill
+          priority
+          sizes="(max-width: 1023px) 95vw, 55vw"
+          className="object-contain object-center"
+        />
 
-            <h1 className="mt-6 text-[clamp(2.8rem,5.5vw,5rem)] font-semibold leading-[0.99] tracking-[-0.065em]">
-              Powering
-              <br />
-              Smarter <span className={purpleGradient}>Commerce.</span>
-            </h1>
+        {/* Floating ElectraMart Label */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="absolute left-2 top-5 z-10 rounded-xl border border-white/90 bg-white/85 p-3 shadow-[0_8px_35px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:left-6 sm:top-10 sm:p-4"
+        >
+          <div className="flex items-center gap-3">
 
-            <p className="mt-6 max-w-[520px] text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
-              A commerce platform initiative focused on electrical and
-              industrial products. ElectraMart aims to bring product
-              discovery, organised catalogues, and purchasing workflows into
-              a more accessible digital experience.
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700">
+              <Store size={21} strokeWidth={1.7} />
+            </span>
+
+            <div>
+              <p className="text-sm font-semibold text-slate-900">
+                ElectraMart
+              </p>
+
+              <p className="mt-1 text-[11px] text-slate-500">
+                Electrical & industrial
+              </p>
+            </div>
+
+          </div>
+        </motion.div>
+
+        {/* Floating Commerce Message */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.55 }}
+          className="absolute bottom-5 right-2 z-10 flex items-center gap-4 rounded-xl border border-white/80 bg-white/90 p-4 shadow-[0_8px_35px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:bottom-8 sm:right-5 sm:p-5"
+        >
+          <div>
+            <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-blue-600 sm:text-[10px]">
+              Commerce, made clearer
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="#categories"
-                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-[#111116] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-700"
-              >
-                Explore Categories
-                <ArrowRight
-                  size={15}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
+            <p className="mt-2 text-base font-semibold leading-tight tracking-tight text-slate-900 sm:text-xl">
+              Products for the
+              <br />
+              real world.
+            </p>
+          </div>
 
-              <Link
-                href="/contact?interest=electramart"
-                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
-              >
-                Partner With Us
-              </Link>
-            </div>
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-100 bg-blue-50 text-blue-600 sm:h-12 sm:w-12">
+            <ArrowUpRight size={20} strokeWidth={1.7} />
+          </span>
 
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200/80 pt-5 text-xs text-slate-500">
-              <span className="flex items-center gap-2">
-                <Zap size={15} className="text-blue-600" />
-                Electrical Products
-              </span>
-              <span className="flex items-center gap-2">
-                <Building2 size={15} className="text-blue-600" />
-                Industrial Supply
-              </span>
-            </div>
-          </motion.div>
+        </motion.div>
 
-          {/* Commerce visual */}
+      </div>
+
+      {/* PRODUCT CATEGORY CARDS */}
+      <div className="relative z-10 mx-auto grid w-full max-w-[620px] grid-cols-3 gap-2 sm:gap-3">
+
+        {[
+          { icon: Zap, label: "Electrical" },
+          { icon: Cable, label: "Components" },
+          { icon: Boxes, label: "Equipment" },
+        ].map(({ icon: Icon, label }, index) => (
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, x: 12 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 0.75, delay: 0.12 }}
-            className="relative mx-auto w-full max-w-[700px] lg:max-w-none"
+            key={label}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.5,
+              delay: 0.6 + index * 0.1,
+            }}
+            className="group flex flex-col items-center justify-center gap-2 rounded-xl border border-slate-200/80 bg-white/85 p-3 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/5 sm:flex-row sm:gap-3 sm:p-4"
           >
-            <div
-              aria-hidden="true"
-              className="absolute inset-[10%] rounded-full bg-blue-300/25 blur-3xl"
-            />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white">
+              <Icon size={19} strokeWidth={1.7} />
+            </span>
 
-            <div className="relative overflow-hidden rounded-3xl border border-white/80 bg-white/75 p-3 shadow-2xl shadow-blue-950/[0.08] backdrop-blur-sm sm:p-5">
-              <div className="relative aspect-[5/4] overflow-hidden rounded-2xl bg-slate-100 sm:aspect-[6/4]">
-                <Image
-                  src="/images/products/electramart/electramart-hero.avif"
-                  alt="Electrical and industrial products organised for commerce"
-                  fill
-                  priority
-                  sizes="(max-width: 1023px) 90vw, 50vw"
-                  className="object-cover"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/5" />
-
-                <div className="absolute left-4 top-4 rounded-xl border border-white/30 bg-white/90 px-3 py-2.5 shadow-lg backdrop-blur-md sm:left-5 sm:top-5">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
-                      <Store size={17} />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold text-slate-900">
-                        ElectraMart
-                      </p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">
-                        Electrical & industrial
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
-                  <div className="max-w-[260px] text-white">
-                    <p className="text-[10px] font-medium uppercase tracking-[0.15em] text-white/70">
-                      Commerce, made clearer
-                    </p>
-                    <p className="mt-2 text-xl font-semibold leading-tight tracking-tight sm:text-2xl">
-                      Products for the
-                      <br />
-                      real world.
-                    </p>
-                  </div>
-
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-md">
-                    <ArrowUpRight size={19} />
-                  </span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2 p-1 pt-4 sm:gap-3 sm:pt-5">
-                {[
-                  { icon: Zap, label: "Electrical" },
-                  { icon: Cable, label: "Components" },
-                  { icon: Boxes, label: "Equipment" },
-                ].map(({ icon: Icon, label }) => (
-                  <div
-                    key={label}
-                    className="flex flex-col items-center justify-center gap-2 rounded-xl border border-slate-100 bg-white p-3 text-center sm:flex-row sm:justify-start sm:px-4"
-                  >
-                    <Icon size={18} className="text-blue-600" />
-                    <span className="text-[10px] font-medium text-slate-600 sm:text-xs">
-                      {label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <span className="text-[10px] font-semibold text-slate-700 sm:text-xs">
+              {label}
+            </span>
           </motion.div>
-        </div>
-      </section>
+        ))}
+
+      </div>
+
+    </motion.div>
+
+  </div>
+</section>
 
       {/* INTRODUCTION */}
       <section className="py-14 sm:py-16 lg:py-20">

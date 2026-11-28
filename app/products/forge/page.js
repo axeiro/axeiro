@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 
 import SectionLabel from "../../components/SectionLabel";
+import { LuArrowRight } from "react-icons/lu";
 
 const capabilities = [
   {
@@ -108,7 +109,7 @@ const principles = [
 ];
 
 const gradientText =
-  "bg-gradient-to-r from-violet-600 via-violet-600 to-fuchsia-500 bg-clip-text text-transparent";
+  "bg-gradient-to-r from-blue-800 via-blue-600 to-cyan-500 bg-clip-text text-transparent";
 
 const reveal = {
   hidden: { opacity: 0, y: 22 },
@@ -145,9 +146,9 @@ function CapabilityCard({ item, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, delay: index * 0.06 }}
-      className="group rounded-2xl border border-slate-200/80 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-xl hover:shadow-violet-950/[0.05] sm:p-6"
+      className="group rounded-2xl border border-slate-200/80 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/[0.05] sm:p-6"
     >
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600 transition-colors group-hover:bg-violet-600 group-hover:text-white">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
         <Icon size={22} strokeWidth={1.7} />
       </span>
 
@@ -174,7 +175,7 @@ function WorkflowCard({ item, index }) {
       className="relative rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6"
     >
       <div className="flex items-center justify-between">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
           <Icon size={22} strokeWidth={1.7} />
         </span>
 
@@ -192,7 +193,7 @@ function WorkflowCard({ item, index }) {
       {index < 3 && (
         <ArrowRight
           size={15}
-          className="absolute -right-2.5 top-1/2 z-10 hidden text-violet-500 xl:block"
+          className="absolute -right-2.5 top-1/2 z-10 hidden text-blue-500 xl:block"
         />
       )}
     </motion.article>
@@ -230,7 +231,7 @@ export default function ForgePage() {
               <br />
               Engineer the
               <br />
-              <span className="bg-gradient-to-r from-violet-300 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-800 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
                 Future.
               </span>
             </h1>
@@ -244,7 +245,7 @@ export default function ForgePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="#forge-workflow"
-                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-500"
+                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-500"
               >
                 Explore the Vision
                 <ArrowRight
@@ -255,7 +256,7 @@ export default function ForgePage() {
 
               <Link
                 href="/contact?interest=axeiro-forge"
-                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition hover:border-violet-400 hover:bg-white/[0.08]"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition hover:border-blue-400 hover:bg-white/[0.08]"
               >
                 Discuss Forge
               </Link>
@@ -263,15 +264,15 @@ export default function ForgePage() {
 
             <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 pt-5 text-xs text-slate-400">
               <span className="flex items-center gap-2">
-                <Code2 size={15} className="text-violet-300" />
+                <Code2 size={15} className="text-blue-300" />
                 Software
               </span>
               <span className="flex items-center gap-2">
-                <CircuitBoard size={15} className="text-violet-300" />
+                <CircuitBoard size={15} className="text-blue-300" />
                 Hardware
               </span>
               <span className="flex items-center gap-2">
-                <Bot size={15} className="text-violet-300" />
+                <Bot size={15} className="text-blue-300" />
                 AI-Assisted Workflows
               </span>
             </div>
@@ -286,13 +287,13 @@ export default function ForgePage() {
           >
             <div
               aria-hidden="true"
-              className="absolute inset-[10%] rounded-full bg-violet-600/20 blur-3xl"
+              className="absolute inset-[10%] rounded-full bg-blue-600/20 blur-3xl"
             />
 
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c17]/90 p-3 shadow-2xl shadow-violet-950/20 backdrop-blur-xl sm:p-5">
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c17]/90 p-3 shadow-2xl shadow-blue-950/20 backdrop-blur-xl sm:p-5">
               <div className="flex items-center justify-between border-b border-white/10 px-2 pb-4">
                 <div>
-                  <p className="text-[10px] font-semibold tracking-[0.18em] text-violet-300">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] text-blue-300">
                     AXEIRO / FORGE
                   </p>
                   <p className="mt-1 text-sm font-medium text-white">
@@ -300,7 +301,7 @@ export default function ForgePage() {
                   </p>
                 </div>
 
-                <span className="rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1.5 text-[10px] text-violet-200">
+                <span className="rounded-full border border-blue-400/20 bg-blue-400/10 px-3 py-1.5 text-[10px] text-blue-200">
                   Developer Tools
                 </span>
               </div>
@@ -331,7 +332,7 @@ export default function ForgePage() {
                 </div>
 
                 <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5">
-                  <p className="text-[10px] tracking-[0.16em] text-violet-300">
+                  <p className="text-[10px] tracking-[0.16em] text-blue-300">
                     CONCEPT → ENGINEERING → VALIDATION
                   </p>
 
@@ -353,7 +354,7 @@ export default function ForgePage() {
                     key={label}
                     className="flex flex-col items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-center sm:flex-row sm:justify-center sm:gap-2 sm:px-2"
                   >
-                    <Icon size={16} className="shrink-0 text-violet-300" />
+                    <Icon size={16} className="shrink-0 text-blue-300" />
                     <span className="text-[9px] text-slate-300 sm:text-[10px]">
                       {label}
                     </span>
@@ -455,7 +456,7 @@ export default function ForgePage() {
                 "Testing and validation workflows",
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-50 text-violet-600">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
                     <ArrowRight size={12} />
                   </span>
 
@@ -472,7 +473,7 @@ export default function ForgePage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55 }}
-            className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#101019] p-3 shadow-xl shadow-violet-950/[0.08] sm:p-5"
+            className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#101019] p-3 shadow-xl shadow-blue-950/[0.08] sm:p-5"
           >
             <div className="flex items-center gap-2 border-b border-white/10 px-2 pb-4">
               <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
@@ -486,7 +487,7 @@ export default function ForgePage() {
 
             <div className="grid grid-cols-1 gap-3 py-4 sm:grid-cols-2">
               <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-500/10 text-violet-300">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/10 text-blue-300">
                   <FileCode2 size={19} />
                 </span>
 
@@ -502,7 +503,7 @@ export default function ForgePage() {
                   {["src/", "components/", "firmware/"].map((file) => (
                     <div
                       key={file}
-                      className="rounded-md border border-white/5 bg-black/20 px-3 py-2 font-mono text-[10px] text-violet-200"
+                      className="rounded-md border border-white/5 bg-black/20 px-3 py-2 font-mono text-[10px] text-blue-200"
                     >
                       {file}
                     </div>
@@ -510,8 +511,8 @@ export default function ForgePage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-fuchsia-500/10 text-fuchsia-300">
+              <div className="rounded-xl border border-white/10 bg-white/3 p-4">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-300">
                   <CircuitBoard size={19} />
                 </span>
 
@@ -523,24 +524,24 @@ export default function ForgePage() {
                   Schematics, PCB layouts, electronics, and validation.
                 </p>
 
-                <div className="relative mt-4 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border border-white/5 bg-[#0b0b13]">
+                <div className="relative mt-4 flex aspect-4/3 items-center justify-center overflow-hidden rounded-lg border border-white/5 bg-[#0b0b13]">
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(139,130,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(139,130,255,0.12)_1px,transparent_1px)] [background-size:16px_16px]"
+                    className="absolute inset-0 opacity-40 bg-[linear-gradient(rgba(139,130,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(139,130,255,0.12)_1px,transparent_1px)] [background-size:16px_16px]"
                   />
 
                   <CircuitBoard
                     size={76}
                     strokeWidth={0.8}
-                    className="relative text-violet-300"
+                    className="relative text-blue-300"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-violet-400/20 bg-violet-500/[0.07] p-3 sm:p-4">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-blue-400/20 bg-blue-500/[0.07] p-3 sm:p-4">
               <div className="flex items-center gap-2.5">
-                <Workflow size={18} className="shrink-0 text-violet-300" />
+                <Workflow size={18} className="shrink-0 text-blue-300" />
 
                 <span className="text-xs font-medium text-slate-200">
                   Connected engineering workflow
@@ -549,7 +550,7 @@ export default function ForgePage() {
 
               <ArrowUpRight
                 size={17}
-                className="shrink-0 text-violet-300"
+                className="shrink-0 text-blue-300"
               />
             </div>
           </motion.div>
@@ -565,7 +566,7 @@ export default function ForgePage() {
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-15 [background-image:linear-gradient(rgba(139,130,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(139,130,255,0.14)_1px,transparent_1px)] [background-size:44px_44px]"
+          className="absolute inset-0 opacity-15 bg-[linear-gradient(rgba(139,130,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(139,130,255,0.14)_1px,transparent_1px)] [background-size:44px_44px]"
         />
 
         <div className="relative mx-auto grid w-full max-w-360 gap-9 px-5 sm:px-8 md:grid-cols-[0.8fr_1.2fr] md:items-center lg:gap-14 lg:px-12">
@@ -575,7 +576,7 @@ export default function ForgePage() {
             <h2 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
               Better Tools.
               <br />
-              <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-blue-800 to-cyan-300 bg-clip-text text-transparent">
                 Better Engineering.
               </span>
             </h2>
@@ -595,9 +596,9 @@ export default function ForgePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: index * 0.07 }}
-                className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition-colors hover:border-violet-400/30 sm:p-6"
+                className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition-colors hover:border-blue-400/30 sm:p-6"
               >
-                <Icon size={23} className="text-violet-300" />
+                <Icon size={23} className="text-blue-300" />
 
                 <h3 className="mt-5 text-sm font-semibold sm:text-base">
                   {title}
@@ -664,15 +665,15 @@ export default function ForgePage() {
                   <span
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
                       index === 0
-                        ? "bg-violet-600 text-white"
-                        : "border border-violet-200 bg-violet-50 text-violet-700"
+                        ? "bg-blue-600 text-white"
+                        : "border border-blue-200 bg-blue-50 text-blue-700"
                     }`}
                   >
                     {item.number}
                   </span>
 
                   {index < 2 && (
-                    <span className="mt-2 w-px flex-1 bg-violet-200" />
+                    <span className="mt-2 w-px flex-1 bg-blue-200" />
                   )}
                 </div>
 
@@ -689,48 +690,95 @@ export default function ForgePage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative isolate overflow-hidden bg-[#090713] py-14 text-white sm:py-16 lg:py-20">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_90%_100%,rgba(109,40,217,0.34),transparent_45%)]"
+{/* CTA */}
+<section className="relative isolate overflow-hidden bg-[#050914] py-14 text-white sm:py-16 lg:py-20">
+
+  {/* Background Image */}
+  <div className="pointer-events-none absolute inset-0 -z-20">
+    <Image
+      src="/images/common/cta-bg.png"
+      alt=""
+      fill
+      sizes="100vw"
+      className="object-cover object-right"
+    />
+  </div>
+
+  {/* Left Gradient Fade */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-[#050914] via-[#050914]/75 to-transparent"
+  />
+
+  {/* Top and Bottom Fade */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(5,9,20,0.35),transparent_40%,transparent_70%,rgba(5,9,20,0.4))]"
+  />
+
+  {/* Subtle Blue Glow */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_100%,rgba(37,99,235,0.18),transparent_55%)]"
+  />
+
+  {/* Mobile Overlay */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[#050914]/50 md:hidden"
+  />
+
+  {/* CTA Content */}
+  <div className="relative mx-auto flex w-full max-w-360 flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:min-h-55 lg:gap-12 lg:px-12">
+
+    {/* LEFT — Content */}
+    <Reveal className="max-w-3xl">
+
+      <SectionLabel dark>
+        Build with Forge
+      </SectionLabel>
+
+      <h2 className="mt-5 text-3xl font-semibold leading-[1.1] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
+        Interested in
+        <br />
+
+        <span className="bg-linear-to-r from-blue-500 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
+          Connected Engineering?
+        </span>
+      </h2>
+
+      <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+        Share your perspective on developer tools, hardware workflows,
+        or the future of product engineering.
+      </p>
+
+    </Reveal>
+
+    {/* RIGHT — CTA Button */}
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: 0.15 }}
+      className="shrink-0"
+    >
+
+      <Link
+        href="/contact?interest=axeiro-forge"
+        className="group inline-flex min-h-13 w-full items-center justify-center gap-4 rounded-lg border border-blue-400/25 bg-linear-to-r from-blue-600 to-blue-700 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_5px_25px_rgba(37,99,235,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:from-blue-500 hover:to-blue-600 hover:shadow-[0_8px_35px_rgba(37,99,235,0.35)] sm:w-fit"
+      >
+        Talk to Our Team
+
+        <LuArrowRight
+          size={18}
+          className="transition-transform duration-300 group-hover:translate-x-1"
         />
+      </Link>
 
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(135deg,transparent_48%,rgba(124,58,237,0.10)_49%,transparent_50%,transparent_58%,rgba(124,58,237,0.08)_59%,transparent_60%)]"
-        />
+    </motion.div>
 
-        <div className="relative mx-auto flex w-full max-w-360 flex-col gap-7 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
-          <Reveal className="max-w-2xl">
-            <SectionLabel dark>Build with Forge</SectionLabel>
-
-            <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-[-0.055em] sm:text-4xl lg:text-5xl">
-              Interested in
-              <br />
-              <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
-                Connected Engineering?
-              </span>
-            </h2>
-
-            <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
-              Share your perspective on developer tools, hardware workflows,
-              or the future of product engineering.
-            </p>
-          </Reveal>
-
-          <Link
-            href="/contact?interest=axeiro-forge"
-            className="group inline-flex min-h-12 w-fit shrink-0 items-center justify-center gap-3 rounded-lg bg-violet-600 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-500"
-          >
-            Talk to Our Team
-            <ArrowRight
-              size={16}
-              className="transition-transform group-hover:translate-x-1"
-            />
-          </Link>
-        </div>
-      </section>
+  </div>
+</section>
     </main>
   );
 }
