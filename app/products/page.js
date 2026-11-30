@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 
 import SectionLabel from "../components/SectionLabel";
+import { LuArrowRight } from "react-icons/lu";
 
 const products = [
   {
@@ -688,48 +689,95 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative isolate overflow-hidden bg-[#090713] py-14 text-white sm:py-16 lg:py-20">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_100%,rgba(109,40,217,0.34),transparent_45%)]"
+{/* CTA */}
+<section className="relative isolate overflow-hidden bg-[#050914] py-14 text-white sm:py-16 lg:py-20">
+
+  {/* Background Image */}
+  <div className="pointer-events-none absolute inset-0 -z-20">
+    <Image
+      src="/images/common/cta-bg.png"
+      alt=""
+      fill
+      sizes="100vw"
+      className="object-cover object-right"
+    />
+  </div>
+
+  {/* Left Gradient Fade */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-[#050914] via-[#050914]/75 to-transparent"
+  />
+
+  {/* Top and Bottom Fade */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(5,9,20,0.35),transparent_40%,transparent_70%,rgba(5,9,20,0.4))]"
+  />
+
+  {/* Subtle Blue Glow */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_100%,rgba(37,99,235,0.15),transparent_55%)]"
+  />
+
+  {/* Mobile Overlay */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[#050914]/50 md:hidden"
+  />
+
+  {/* CTA Content */}
+  <div className="relative mx-auto flex w-full max-w-360 flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:min-h-55 lg:gap-12 lg:px-12">
+
+    {/* LEFT — Content */}
+    <Reveal className="max-w-3xl">
+
+      <SectionLabel dark>
+        Build with Axeiro
+      </SectionLabel>
+
+      <h2 className="mt-5 text-3xl font-semibold leading-[1.12] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
+        Have a product idea?
+        <br />
+
+        <span className="bg-linear-to-r from-blue-500 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
+          Let&apos;s build something meaningful.
+        </span>
+      </h2>
+
+      <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+        Whether you&apos;re exploring a product, a technical collaboration,
+        or an engineering challenge, we&apos;d like to hear from you.
+      </p>
+
+    </Reveal>
+
+    {/* RIGHT — CTA Button */}
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: 0.15 }}
+      className="shrink-0"
+    >
+
+      <Link
+        href="/contact"
+        className="group inline-flex min-h-13 w-full items-center justify-center gap-4 rounded-lg border border-blue-400/25 bg-linear-to-r from-blue-600 to-blue-700 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_5px_25px_rgba(37,99,235,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:from-blue-500 hover:to-blue-600 hover:shadow-[0_8px_35px_rgba(37,99,235,0.35)] sm:w-fit"
+      >
+        Talk to Our Team
+
+        <LuArrowRight
+          size={18}
+          className="transition-transform duration-300 group-hover:translate-x-1"
         />
+      </Link>
 
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(135deg,transparent_48%,rgba(124,58,237,0.10)_49%,transparent_50%,transparent_58%,rgba(124,58,237,0.08)_59%,transparent_60%)]"
-        />
+    </motion.div>
 
-        <div className="relative mx-auto flex w-full max-w-360 flex-col gap-7 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
-          <Reveal className="max-w-2xl">
-            <SectionLabel dark>Build with Axeiro</SectionLabel>
-
-            <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-[-0.055em] sm:text-4xl lg:text-5xl">
-              Have a product idea?
-              <br />
-              <span className="bg-linear-to-r from-blue-800 to-blue-500 bg-clip-text text-transparent">
-                Let's build something meaningful.
-              </span>
-            </h2>
-
-            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-              Whether you're exploring a product, a technical collaboration,
-              or an engineering challenge, we'd like to hear from you.
-            </p>
-          </Reveal>
-
-          <Link
-            href="/contact"
-            className="group inline-flex min-h-12 w-fit shrink-0 items-center justify-center gap-3 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-500"
-          >
-            Talk to Our Team
-            <ArrowRight
-              size={16}
-              className="transition-transform group-hover:translate-x-1"
-            />
-          </Link>
-        </div>
-      </section>
+  </div>
+</section>
     </main>
   );
 }

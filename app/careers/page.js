@@ -338,7 +338,7 @@ export default function CareersPage() {
             className="relative mx-auto aspect-[5/4] w-full max-w-[780px] overflow-hidden rounded-2xl border border-white/10 bg-[#111020] sm:aspect-[16/10] lg:max-w-none"
           >
             <Image
-              src="/images/careers/careers-hero.jpg"
+              src="/images/careers/career-hero.png"
               alt="A connected technology city representing collaboration and innovation"
               fill
               priority
@@ -558,41 +558,85 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative isolate overflow-hidden border-t border-white/10">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_50%,rgba(109,40,217,0.28),transparent_45%)]"
-        />
+   {/* CTA */}
+<section className="relative isolate overflow-hidden border-t border-white/10 bg-[#050914] text-white">
 
-        <div className="relative mx-auto flex w-full max-w-360 flex-col gap-6 px-5 py-12 sm:px-8 sm:py-16 md:flex-row md:items-center md:justify-between lg:px-12">
-          <div className="max-w-2xl">
-            <SectionLabel dark>Build with us</SectionLabel>
+  {/* Background Image */}
+  <div className="pointer-events-none absolute inset-0 -z-20">
+    <Image
+      src="/images/common/cta-bg.png"
+      alt=""
+      fill
+      sizes="100vw"
+      className="object-cover object-right"
+    />
+  </div>
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-tighter sm:text-4xl">
-              Have Something
-              <span className="bg-linear-to-r from-blue-800 to-cyan-400 bg-clip-text text-transparent">
-                {" "}to Contribute?
-              </span>
-            </h2>
+  {/* Left Gradient Fade */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-[#050914] via-[#050914]/75 to-transparent"
+  />
 
-            <p className="mt-3 text-sm leading-7 text-slate-400 sm:text-base">
-              Share your work, your ideas, and the kind of challenges you want
-              to take on.
-            </p>
-          </div>
+  {/* Top and Bottom Fade */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(5,9,20,0.35),transparent_40%,transparent_70%,rgba(5,9,20,0.4))]"
+  />
 
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <CareerButton href="/contact?subject=Career%20Enquiry">
-              Introduce Yourself
-            </CareerButton>
+  {/* Subtle Blue Glow */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_100%,rgba(37,99,235,0.15),transparent_55%)]"
+  />
 
-            <CareerButton href="/about" secondary>
-              About Axeiro
-            </CareerButton>
-          </div>
-        </div>
-      </section>
+  {/* Mobile Overlay */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[#050914]/50 md:hidden"
+  />
+
+  {/* CTA Content */}
+  <div className="relative mx-auto flex w-full max-w-360 flex-col gap-8 px-5 py-12 sm:px-8 sm:py-16 md:flex-row md:items-center md:justify-between lg:min-h-75 lg:gap-12 lg:px-12 lg:py-20">
+
+    {/* LEFT — Content */}
+    <div className="max-w-3xl">
+
+      <SectionLabel dark>
+        Build with us
+      </SectionLabel>
+
+      <h2 className="mt-5 text-3xl font-semibold leading-[1.12] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
+        Have Something
+        <br className="hidden sm:block" />
+
+        <span className="bg-linear-to-r from-blue-500 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
+          {" "}to Contribute?
+        </span>
+      </h2>
+
+      <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+        Share your work, your ideas, and the kind of challenges you want
+        to take on.
+      </p>
+
+    </div>
+
+    {/* RIGHT — CTA Buttons */}
+    <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+
+      <CareerButton href="/contact?subject=Career%20Enquiry">
+        Introduce Yourself
+      </CareerButton>
+
+      <CareerButton href="/about" secondary>
+        About Axeiro
+      </CareerButton>
+
+    </div>
+
+  </div>
+</section>
     </main>
   );
 }
