@@ -6,5 +6,6 @@ export default function robots() {
       disallow: ["/api/", "/admin/"],
     },
     sitemap: "https://axeiro.com/sitemap.xml",
+    host: "https://axeiro.com",
   };
 }
